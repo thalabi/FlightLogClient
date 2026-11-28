@@ -85,7 +85,7 @@
 
             @for (fieldAttributes of fieldAttributesArray; track fieldAttributes.columnName) {
             <div class="col-span-4 flex items-center">
-                <label [for]="fieldAttributes.columnName" class="font-medium text-sm text-gray-700 dark:text-gray-300">
+                <label [for]="fieldAttributes.columnName" class="text-sm font-medium sm:w-36 sm:shrink-0 sm:pt-2.5">
                     {{fieldAttributes.header}}
                 </label>
             </div>

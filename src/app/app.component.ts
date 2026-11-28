@@ -11,10 +11,13 @@ import { AppInfoService } from './service/appInfo.service';
 import { SessionService } from './service/session.service';
 import { environment } from '../environments/environment';
 import { OverlayModule } from 'primeng/overlay';
+import { MessageModule } from 'primeng/message';
+import { ToastModule } from 'primeng/toast';
+import { GlobalMessagesComponent } from './global-message/global-messages.component';
 
 @Component({
     selector: 'app-root',
-    imports: [MessagesModule, RouterOutlet, PopoverModule, SharedModule, OverlayModule, BackendStacktraceDisplayComponent, MenuComponent /*, ButtonModule*/],
+    imports: [MessageModule, ToastModule, GlobalMessagesComponent, RouterOutlet, PopoverModule, SharedModule, OverlayModule, BackendStacktraceDisplayComponent, MenuComponent /*, ButtonModule*/],
     templateUrl: './app.component.html',
     styleUrl: './app.component.css'
 })

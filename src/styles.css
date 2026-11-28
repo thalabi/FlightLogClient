@@ -1,4 +1,4 @@
-/* @layer theme, base, primeng; */
+@layer theme, base, primeng;
 @import "tailwindcss";
 @import "primeicons/primeicons.css";
 @import "tailwindcss-primeui";
@@ -8,5 +8,23 @@
     body,
     .p-component {
         font-family: Roboto, Helvetica, Arial, sans-serif;
+    }
+}
+
+/* let the text in primeng message wrap and shrink */
+@layer primeng {
+    .p-message-content {
+        min-width: 0;
+    }
+
+    .p-message-text {
+        min-width: 0;
+        overflow-wrap: anywhere;
+        /* breaks long unbroken strings */
+    }
+
+    .p-message-close-button {
+        flex-shrink: 0;
+        /* keep the X from being squeezed out */
     }
 }

@@ -1,29 +1,22 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { Popover } from 'primeng/popover';
+import { Button } from 'primeng/button';
 import { SessionService } from '../service/session.service';
-import { OverlayPanelModule } from 'primeng/overlaypanel';
-import { ButtonModule } from 'primeng/button';
 
 @Component({
     selector: 'app-backend-stacktrace-display',
-    imports: [ButtonModule, OverlayPanelModule],
+    imports: [Popover, Button],
     templateUrl: './backend-stacktrace-display.component.html',
-    styleUrls: ['./backend-stacktrace-display.component.css']
+    styleUrl: './backend-stacktrace-display.component.css'
 })
-export class BackendStacktraceDisplayComponent implements OnInit {
+export class BackendStacktraceDisplayComponent {
+    private sessionService = inject(SessionService);
 
-    stackTrace?: string
-
-    constructor(private sessionService: SessionService) { }
-
-    ngOnInit() {
-        this.sessionService.backendExceptionstackTrace$.subscribe({
-            next: backendExceptionstack => {
-                this.stackTrace = backendExceptionstack
-            }
-        })
-    }
+    stackTrace = toSignal(this.sessionService.backendExceptionstackTrace$);
+    isOpen = signal(false);
 
     clearStackTrace() {
-        this.sessionService.clearBackendStackTrace()
+        this.sessionService.clearBackendStackTrace();
     }
 }

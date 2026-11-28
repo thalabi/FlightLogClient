@@ -12,10 +12,11 @@ import { DatePickerModule } from 'primeng/datepicker';
 import { InputGroupModule } from 'primeng/inputgroup';
 import { InputGroupAddonModule } from 'primeng/inputgroupaddon';
 import { RegexValidatorDirective } from '../../validator/regex-validator.directive';
+import { GlobalMessageService } from '../../service/global-message.service';
 
 @Component({
     selector: 'app-email-upcoming-due-components',
-    imports: [FormsModule, ReactiveFormsModule, MessagesModule, DatePickerModule, InputGroupModule, InputGroupAddonModule, RegexValidatorDirective, ButtonModule],
+    imports: [FormsModule, MessagesModule, DatePickerModule, InputGroupModule, InputGroupAddonModule, RegexValidatorDirective, ButtonModule],
     templateUrl: './email-upcoming-due-components.component.html',
     styleUrls: ['./email-upcoming-due-components.component.css'],
     providers: [AircraftComponentService]
@@ -28,7 +29,7 @@ export class EmailUpcomingDueComponentsComponent implements OnInit {
     toHrsDue!: number;
     emailAddress!: string;
 
-    constructor(private aircraftComponentService: AircraftComponentService, private messageService: MyMessageService) { }
+    constructor(private aircraftComponentService: AircraftComponentService, private messageService: GlobalMessageService) { }
 
     ngOnInit() {
         this.aircraftComponentService.getAirTime().subscribe(
@@ -49,9 +50,9 @@ export class EmailUpcomingDueComponentsComponent implements OnInit {
             (response) => {
                 console.log('response', response);
                 if (response) {
-                    this.messageService.info('Email sent successfully');
+                    this.messageService.success('Email sent successfully');
                 } else {
-                    this.messageService.warn('No upocoming due components found for the given criteria. No email sent.');
+                    this.messageService.info('No upocoming due components found for the given criteria. No email sent.');
                 }
             }
         );

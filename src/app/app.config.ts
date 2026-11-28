@@ -16,6 +16,8 @@ import { MessageService } from 'primeng/api';
 //import { RxStompService } from '@stomp/ng2-stompjs';
 // import { rxStompServiceFactory } from './rx-stomp.service.factory'
 import { DatePipe } from '@angular/common';
+import { httpErrorInterceptor } from './http-error-interceptor';
+
 
 export const appConfig: ApplicationConfig = {
     providers: [
@@ -44,8 +46,7 @@ export const appConfig: ApplicationConfig = {
 
             // DI-based interceptors must be explicitly enabled for HttpErrorInterceptor below to work
             withInterceptorsFromDi(),
-            // withInterceptors([httpErrorInterceptor]),
-            //withInterceptors([httpErrorInterceptor, authHttpInterceptor]),
+            withInterceptors([httpErrorInterceptor]),
         ),
 
         // for auth module

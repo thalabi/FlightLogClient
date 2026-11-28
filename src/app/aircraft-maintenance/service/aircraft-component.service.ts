@@ -197,10 +197,8 @@ export class AircraftComponentService {
     }
 
     emailUpcomingDueComponents(toDueDate: Date, toHrsDue: number, emailAddress: string): Observable<boolean> {
-        console.log('emailUpcomingDueComponents', toDueDate.toISOString.toString(), toHrsDue, emailAddress);
         const url: string = this.serviceUrl
             + '/protected/upcomingDueComponentController/emailUpcomingDueComponents' + '?' + 'dueDate=' + toDueDate.toISOString() + '&' + 'hrsDue=' + toHrsDue + '&' + 'emailAddress=' + encodeURIComponent(emailAddress);
-        console.log('url', url);
         return this.httpClient.get<boolean>(url);
     }
 

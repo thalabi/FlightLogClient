@@ -1,14 +1,12 @@
-<p-overlayPanel #overlayPanel [showCloseIcon]="true">
-    <ng-template pTemplate="content">
-        <p>{{stackTrace}}</p>
-    </ng-template>
-</p-overlayPanel>
-@if (stackTrace) {
-<ng-container>
-    <div style="margin-bottom: 1rem; background: #f8b7bd;">
-        <p-button (click)="overlayPanel.toggle($event)" label="Stacktrace" icon="pi pi-align-justify"
-            styleClass="p-button-link"></p-button>
-        <p-button (click)="clearStackTrace()" label="Clear" icon="pi pi-trash" styleClass="p-button-link"></p-button>
-    </div>
-</ng-container>
+<p-popover #overlayPanel appendTo="body" styleClass="left-0! w-full! max-w-none! before:hidden after:hidden"
+    (onShow)="isOpen.set(true)" (onHide)="isOpen.set(false)">
+    <pre class="m-0 max-h-96 overflow-auto whitespace-pre-wrap break-words text-sm">{{ stackTrace() }}</pre>
+</p-popover>
+
+@if (stackTrace()) {
+<div class="mb-4 bg-[#f8b7bd]">
+    <p-button (onClick)="overlayPanel.toggle($event)" [label]="isOpen() ? 'Hide stacktrace' : 'Show stacktrace'"
+        [icon]="isOpen() ? 'pi pi-eye-slash' : 'pi pi-eye'" [link]="true" />
+    <p-button (onClick)="overlayPanel.hide(); clearStackTrace()" label="Clear" icon="pi pi-trash" [link]="true" />
+</div>
 }
