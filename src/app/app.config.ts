@@ -5,6 +5,7 @@ import { providePrimeNG } from 'primeng/config';
 
 import { routes } from './app.routes';
 import MyPreset from './mypreset';
+import Aura from '@primeng/themes/aura';
 import { provideHttpClient, withInterceptors, withInterceptorsFromDi } from '@angular/common/http';
 import { provideOAuthClient } from 'angular-oauth2-oidc';
 import { authAppInitializerFactory } from './auth/auth-app-initializer.factory';
@@ -25,8 +26,11 @@ export const appConfig: ApplicationConfig = {
         providePrimeNG({
             theme: {
                 preset: MyPreset,
+                //preset: Aura,
                 options: {
-                    darkModeSelector: '.my-app-dark'
+                    // darkModeSelector: '.my-app-dark'
+                    darkModeSelector: false,
+                    cssLayer: { name: 'primeng', order: 'theme, base, primeng' },
                     // ,
                     // cssLayer: {
                     //     name: 'primeng',

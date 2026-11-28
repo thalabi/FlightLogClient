@@ -1,38 +1,100 @@
-<form (ngSubmit)="onEmailUpcomingDueComponents()" #printDatePerformedRangeForm="ngForm">
+<form (ngSubmit)="onEmailUpcomingDueComponents()" #printDatePerformedRangeForm="ngForm"
+    class="w-full max-w-2xl space-y-5">
+    <!-- Title -->
+    <div>
+        <h2 class="text-lg font-semibold">Email upcoming due components</h2>
+        <p class="mt-1 text-sm text-surface-500">
+            Send a list of components due on or before the selected date or airtime hours.
+        </p>
+    </div>
 
-    <div class="p-grid">
+    <!-- Current airtime -->
+    <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
+        <span class="text-sm font-medium sm:w-36 sm:shrink-0">Airtime hours</span>
+        @if (airtimeState === 'CURRENT') {
+        {{ airtime }}
+        } @else if (airtimeState === 'STALE') {
+        {{ airtime }}
+        <span class="font-semibold text-amber-600">
+            (value displayed is {{ airtimeState }})
+        </span>
+        } @else if (airtimeState === 'MISSING') {
+        <span class="font-semibold text-red-600">
+            {{ airtimeState }}
+        </span>
+        }
+    </div>
 
-        <div class="p-col-1">
-            <label for="airtime">Current airtime</label>
+    <!-- To date -->
+    <div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-4">
+        <label for="toDueDate" class="text-sm font-medium sm:w-36 sm:shrink-0 sm:pt-2.5">To date</label>
+        <div class="flex w-full flex-col gap-1 sm:max-w-xs">
+            <p-datepicker inputId="toDueDate" name="toDueDate" #toDueDateField="ngModel" [(ngModel)]="toDueDate"
+                dateFormat="yy-mm-dd" [showIcon]="true" iconDisplay="input" [showButtonBar]="true"
+                [readonlyInput]="true" [showOnFocus]="false" required placeholder="YYYY-MM-DD" styleClass="w-full"
+                [inputStyleClass]="'w-full h-10 border border-solid focus:border-primary ' +
+                ((toDueDateField.invalid && toDueDateField.touched)
+                    ? 'border-red-500'
+                    : 'border-surface-300 hover:border-surface-400')" appendTo="body" class="w-full"
+                (onClose)="toDueDateField.control.markAsTouched()" />
+            @if (toDueDateField.invalid && toDueDateField.touched) {
+            <small class="flex items-center gap-1 text-red-500">
+                <i class="pi pi-exclamation-circle text-xs"></i>
+                Select a date.
+            </small>
+            }
         </div>
-        <div class="p-col-11">
-            {{airtime}} {{airtimeState}}
+    </div>
+    <!-- To hrs due -->
+    <div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-4">
+        <label for="toHrsDue" class="text-sm font-medium sm:w-36 sm:shrink-0 sm:pt-2.5">
+            To hours due
+        </label>
+        <div class="flex w-full flex-col gap-1 sm:max-w-xs">
+            <input pInputText id="toHrsDue" name="toHrsDue" #toHrsDueField="ngModel" [(ngModel)]="toHrsDue"
+                placeholder="e.g. 125.5" inputmode="decimal" required regexValidator="^(?!0*(\.0)?$)(\d+(\.\d)?|\.\d)$"
+                class="w-full h-10 border border-solid border-surface-300 hover:border-surface-400 focus:border-primary"
+                [class.border-red-500]="toHrsDueField.invalid && toHrsDueField.touched" />
+            @if (toHrsDueField.invalid && toHrsDueField.touched) {
+            <small class="flex items-center gap-1 text-red-500">
+                <i class="pi pi-exclamation-circle text-xs"></i>
+                Enter a number greater than 0 with at most one decimal place.
+            </small>
+            }
         </div>
+    </div>
 
-        <div class="p-col-1">
-            <label for="toDatePerformed">To date</label>
+    <!-- Email -->
+    <div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-4">
+        <label for="emailAddress" class="text-sm font-medium sm:w-36 sm:shrink-0 sm:pt-2.5">
+            Email address
+        </label>
+        <div class="flex w-full flex-col gap-1 sm:max-w-xs">
+            <p-inputgroup class="w-full">
+                <p-inputgroup-addon class="h-10 border border-solid border-surface-300">
+                    <i class="pi pi-envelope"></i>
+                </p-inputgroup-addon>
+                <input pInputText id="emailAddress" name="emailAddress" type="email" #emailAddressField="ngModel"
+                    [(ngModel)]="emailAddress" placeholder="name@company.com" autocomplete="email" email
+                    pattern="^[^\s@]+@[^\s@]+\.[^\s@]{2,}$"
+                    class="w-full h-10 border border-solid hover:border-surface-400 focus:border-primary"
+                    [class.border-surface-300]="!(emailAddressField.invalid && emailAddressField.touched)"
+                    [class.border-red-500]="emailAddressField.invalid && emailAddressField.touched" />
+            </p-inputgroup>
+            @if (emailAddressField.invalid && emailAddressField.touched) {
+            <small class="flex items-center gap-1 text-red-500">
+                <i class="pi pi-exclamation-circle text-xs"></i>
+                Enter a valid email address (e.g. name&#64;company.com).
+            </small>
+            }
         </div>
-        <div class="p-col-8">
-            <p-calendar [(ngModel)]="toDueDate" name="toDueDate" id="toDueDate" #toDueDateField="ngModel"
-                [monthNavigator]="true" [showButtonBar]="true" [yearNavigator]="true" yearRange="1977:2050"
-                [dateFormat]="'yy-mm-dd'" [showIcon]="true" [readonlyInput]="true" [showOnFocus]="false"></p-calendar>
-        </div>
+    </div>
 
-
-        <div class="col-3">
-            <input pInputText id="toHrsDue" [(ngModel)]="toHrsDue" name="toHrsDue" #toHrsDueField="ngModel"
-                placeholder="To Hrs Due" regexValidator="^\d*(\.\d{0,1}){0,1}$" />
-            <div [hidden]="toHrsDueField.valid || toHrsDueField.pristine" class="red-font">Invalid value</div>
-        </div>
-
-        <div class="col-3">
-            <input pInputText id="emailAddress" [(ngModel)]="emailAddress" name="emailAddress"
-                #emailAddressField="ngModel" placeholder="Email Address" />
-        </div>
-
-
-        <button pButton type="submit" class="print-button" label="Email" [disabled]="toDueDateField.pristine || 
-                            toDueDateField.value === 0"></button>
-
+    <div class="flex gap-2 sm:pl-40">
+        <p-button type="submit" label="Email" icon="pi pi-send" [disabled]="toDueDateField.pristine || toDueDateField.invalid
+            || toHrsDueField.pristine || toHrsDueField.invalid
+            || emailAddressField.pristine || emailAddressField.invalid" />
+        <p-button type="button" label="Reset" severity="secondary" [outlined]="true"
+            (onClick)="printDatePerformedRangeForm.resetForm()" />
     </div>
 </form>
