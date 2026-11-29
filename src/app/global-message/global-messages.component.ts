@@ -8,7 +8,7 @@ import { GlobalMessageService } from '../service/global-message.service';
     standalone: true,
     imports: [Message],
     template: `
-    <div class="sticky top-0 z-[1100] flex w-full flex-col gap-1">
+    <div class="sticky top-0 z-1100 flex w-full flex-col gap-1">
     @for (msg of svc.messages(); track msg.id) {
         <p-message
         class="block w-full"

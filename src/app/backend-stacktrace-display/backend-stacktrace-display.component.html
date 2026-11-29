@@ -1,6 +1,6 @@
 <p-popover #overlayPanel appendTo="body" styleClass="left-0! w-full! max-w-none! before:hidden after:hidden"
     (onShow)="isOpen.set(true)" (onHide)="isOpen.set(false)">
-    <pre class="m-0 max-h-96 overflow-auto whitespace-pre-wrap break-words text-sm">{{ stackTrace() }}</pre>
+    <pre class="m-0 max-h-96 overflow-auto whitespace-pre-wrap wrap-break-word text-sm">{{ stackTrace() }}</pre>
 </p-popover>
 
 @if (stackTrace()) {

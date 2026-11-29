@@ -1,4 +1,4 @@
-<form (ngSubmit)="onEmailUpcomingDueComponents()" #printDatePerformedRangeForm="ngForm"
+<form (ngSubmit)="onEmailUpcomingDueComponents()" #emailUpcomingDueComponentsForm="ngForm"
     class="w-full max-w-2xl space-y-5">
 
     <!-- Title -->
@@ -96,6 +96,6 @@
             || toHrsDueField.pristine || toHrsDueField.invalid
             || emailAddressField.pristine || emailAddressField.invalid" />
         <p-button type="button" label="Reset" severity="secondary" [outlined]="true"
-            (onClick)="printDatePerformedRangeForm.resetForm()" />
+            (onClick)="emailUpcomingDueComponentsForm.resetForm()" />
     </div>
 </form>
