@@ -28,3 +28,8 @@ th {
     text-decoration: underline;
     text-decoration-color: #007185;
 }
+
+::ng-deep .bordered-paginator .p-paginator {
+    border: 1px solid var(--color-gray-300);
+    background-color: var(--color-neutral-100);
+}

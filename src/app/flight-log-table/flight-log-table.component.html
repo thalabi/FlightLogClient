@@ -2,11 +2,12 @@
     [lazy]="true" [rows]="ROWS_PER_PAGE" [paginator]="true" [totalRecords]="page.totalElements"
     [rowsPerPageOptions]="[5,10,15,20]" (onLazyLoad)="onLazyLoad($event)" [selectionMode]="'single'"
     [(selection)]="selectedFlightLogTotalsV" (onRowSelect)="onRowSelect($event)" (onRowUnselect)="onRowUnselect($event)"
-    [first]="firstRowOfTable" [loading]="loadingStatus" size="small" #dt>
+    [first]="firstRowOfTable" [loading]="loadingStatus" [showGridlines]="true" styleClass="bordered-paginator"
+    size="small" #dt>
 
     <!-- Caption Component -->
     <ng-template pTemplate="caption">
-        <div class="text-right">
+        <div class="text-right -mx-2 -my-1.5 bg-neutral-100 px-4 py-3 ">
             <p-multiSelect [options]="columnOptions" [(ngModel)]="cols" [maxSelectedLabels]="99"></p-multiSelect>
         </div>
     </ng-template>
@@ -44,10 +45,10 @@
     </ng-template>
 
     <!-- Summary / Footer Component -->
-    <!-- Replaced PrimeFlex Grid with modern CSS Flexbox and Tailwind spacings -->
     <ng-template pTemplate="summary">
-        <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-4">
-            <div class="flex flex-wrap gap-2">
+        <div
+            class="flex flex-col border border-gray-300 divide-y divide-gray-300 md:flex-row md:items-stretch md:divide-x md:divide-y-0">
+            <div class="flex items-center gap-2 p-3 md:flex-1">
                 <span *ngIf="hasWritePermission" class="flex flex-wrap gap-2">
                     <button type="button" pButton icon="pi pi-plus" (click)="showDialog(crudEnum.ADD)"
                         label="Add"></button>
@@ -60,7 +61,7 @@
                 </span>
             </div>
 
-            <div class="flex justify-end items-center text-sm">
+            <div class="flex items-center justify-end gap-4 p-3 text-sm">
                 <div class="flex flex-wrap items-center gap-4">
                     <span>Rows: {{page.totalElements}}</span>
                     <span>Pages: {{page.totalPages}}</span>

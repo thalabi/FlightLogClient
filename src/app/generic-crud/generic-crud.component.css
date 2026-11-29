@@ -22,3 +22,8 @@
     background: #e0e0e0;
     color: currentColor;
 }
+
+::ng-deep .bordered-paginator .p-paginator {
+    border: 1px solid var(--color-gray-300);
+    background-color: var(--color-neutral-100);
+}

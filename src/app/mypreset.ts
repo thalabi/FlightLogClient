@@ -2,22 +2,15 @@ import { definePreset } from '@primeng/themes';
 import Nora from '@primeng/themes/nora';
 
 const MyPreset = definePreset(Nora, {
-    // components: {
-    //     button: {
-    //         label: {
-    //             font: {
-    //                 weight: '{100}'
-    //             }
-    //         }
-    //     }
-    // },
     components: {
         button: {
             label: {
                 font: {
                     weight: '{100}'
                 }
-            }
+
+            },
+            borderRadius: '3px'
         }
     },
     semantic: {
