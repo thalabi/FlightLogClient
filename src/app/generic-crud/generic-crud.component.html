@@ -78,9 +78,6 @@
 
     <form [formGroup]="crudForm" (ngSubmit)="onSubmit()" novalidate>
 
-        <p-messages></p-messages>
-        <app-backend-stacktrace-display></app-backend-stacktrace-display>
-
         <div class="grid grid-cols-12 gap-x-4 gap-y-3 w-[30em] max-w-full">
 
             @for (fieldAttributes of fieldAttributesArray; track fieldAttributes.columnName) {
@@ -155,7 +152,7 @@
 
             <p-footer class="col-span-12 grid grid-cols-2 gap-4 mt-4">
                 <div class="col-span-1">
-                    <button pButton type="submit" label="Submit" [disabled]="crudForm.invalid" icon="pi pi-check"
+                    <button pButton type="submit" [label]=crudMode [disabled]="crudForm.invalid" icon="pi pi-check"
                         class="w-full"></button>
                 </div>
                 <div class="col-span-1">
