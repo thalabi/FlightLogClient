@@ -1,7 +1,9 @@
 <p-table [value]="flightLogLastXDaysTotalVArray" [scrollable]="true" scrollHeight="25rem" [loading]="loadingFlag"
-    size="small">
+    [showGridlines]="true" size="small">
     <ng-template pTemplate="caption">
-        Last Period Summary
+        <div class="-mx-2 -my-1.5 bg-neutral-100 px-4 py-3 font-bold">
+            Last Period Summary
+        </div>
     </ng-template>
     <ng-template pTemplate="header">
         <tr>
