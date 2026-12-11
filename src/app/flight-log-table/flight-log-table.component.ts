@@ -6,7 +6,6 @@ import { Airport } from '../domain/airport';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CrudEnum } from '../crud-enum';
 import { FlightLogHelper } from './flight-log-table-helper';
-import { ComponentHelper } from '../util/ComponentHelper';
 import { GenericEntityService } from '../service/generic-entity.service';
 import { MenuComponent } from '../menu/menu.component';
 import { SessionService } from '../service/session.service';
@@ -15,8 +14,6 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { IFlightLogTotalsVResponse } from '../response/IFlightLogTotalsVResponse';
 import { IFlightLogTotalsV } from '../response/IFlightLogTotalsV';
 import { MessageService, SelectItem, SharedModule } from 'primeng/api';
-import { TabViewModule } from 'primeng/tabview';
-import { OverlayPanelModule } from 'primeng/overlaypanel';
 import { AutoCompleteModule } from 'primeng/autocomplete';
 import { DropdownModule } from 'primeng/dropdown';
 import { CalendarModule } from 'primeng/calendar';
@@ -37,11 +34,16 @@ import { FlightLogFormComponent } from './flight-log-form/flight-log-form.compon
 import { FlightLogPendingAddRequest } from '../request/flight-log-pending-add-request';
 import { concatMap } from 'rxjs';
 
+import { Popover } from 'primeng/popover';
+import { Tabs, TabList, Tab, TabPanels, TabPanel } from 'primeng/tabs';
+
 @Component({
     selector: 'app-flight-log-table',
     templateUrl: './flight-log-table.component.html',
     styleUrls: ['./flight-log-table.component.css'],
-    imports: [NgIf, TableModule, SharedModule, MultiSelectModule, FormsModule, NgFor, NgStyle, TooltipModule, AbbreviateComponent, ButtonModule, DialogModule, ReactiveFormsModule, CalendarModule, DropdownModule, AutoCompleteModule, OverlayPanelModule, TabViewModule, DatePipe, MessagesModule, BackendStacktraceDisplayComponent, TotalPanelComponent, FlightLogFormComponent]
+    imports: [NgIf, TableModule, SharedModule, MultiSelectModule, FormsModule, NgFor, NgStyle, TooltipModule, AbbreviateComponent, ButtonModule, DialogModule, ReactiveFormsModule, CalendarModule, DropdownModule, AutoCompleteModule, DatePipe, MessagesModule, BackendStacktraceDisplayComponent, TotalPanelComponent, FlightLogFormComponent,
+        Popover, Tabs, TabList, Tab, TabPanels, TabPanel
+    ]
 })
 export class FlightLogTableComponent implements OnInit {
 
@@ -55,7 +57,7 @@ export class FlightLogTableComponent implements OnInit {
     flightLogTotalsVs: Array<IFlightLogTotalsV> = [];
     //selectedFlightLog: FlightLog = {} as FlightLog;
     selectedFlightLogTotalsV: IFlightLogTotalsV = {} as IFlightLogTotalsV;
-    overPanelFlightLogTotalsV: IFlightLogTotalsV = {} as IFlightLogTotalsV;
+    popoverFlightLogTotalsV: IFlightLogTotalsV = {} as IFlightLogTotalsV;
     crudFlightLog: FlightLog = {} as FlightLog;
     //crudFlightLogTotalsV: IFlightLogTotalsV = {} as IFlightLogTotalsV;
     page: HalResponsePage = {} as HalResponsePage;
@@ -132,6 +134,9 @@ export class FlightLogTableComponent implements OnInit {
     toDateTotalPanelVo!: TotalPanelVo;
     monthTotalPanelVo!: TotalPanelVo;
     yearTotalPanelVo!: TotalPanelVo;
+
+    // selectedTotalsTabValue = model("toDate");
+
 
     constructor(private flightLogService: FlightLogServiceService, private genericEntityService: GenericEntityService, private messageService: MessageService, private sessionService: SessionService) {
     }
@@ -309,7 +314,6 @@ export class FlightLogTableComponent implements OnInit {
         // console.log('event.first', tableLazyLoadEvent.first);
         console.log('event.rows', tableLazyLoadEvent.rows);
         console.log('event.filters', tableLazyLoadEvent.filters);
-        //this.fetchPage(tableLazyLoadEvent.first || 0, tableLazyLoadEvent.rows || 0, ComponentHelper.buildSearchString(tableLazyLoadEvent, this.fieldNames));
         this.fetchPage(tableLazyLoadEvent);
     }
 
@@ -580,60 +584,60 @@ export class FlightLogTableComponent implements OnInit {
         console.log('displayTotals, event:', event, ', event type:', event.type, ', key:', key)
         event.stopPropagation() // stop row from being selected
         //this.totalsOverlayPanel?.show()
-        this.overPanelFlightLogTotalsV = this.flightLogTotalsVs.find(flightLogTotalsV => flightLogTotalsV._links.flightLogTotalsV.href === key) || {} as IFlightLogTotalsV
+        this.popoverFlightLogTotalsV = this.flightLogTotalsVs.find(flightLogTotalsV => flightLogTotalsV._links.flightLogTotalsV.href === key) || {} as IFlightLogTotalsV
         this.toDateTotalPanelVo = {
-            dayDual: this.overPanelFlightLogTotalsV.toDateDayDual,
-            daySolo: this.overPanelFlightLogTotalsV.toDateDaySolo,
-            nightDual: this.overPanelFlightLogTotalsV.toDateNightDual,
-            nightSolo: this.overPanelFlightLogTotalsV.toDateNightSolo,
-            xCountryDay: this.overPanelFlightLogTotalsV.toDateXCountryDay,
-            xCountryNight: this.overPanelFlightLogTotalsV.toDateXCountryNight,
+            dayDual: this.popoverFlightLogTotalsV.toDateDayDual,
+            daySolo: this.popoverFlightLogTotalsV.toDateDaySolo,
+            nightDual: this.popoverFlightLogTotalsV.toDateNightDual,
+            nightSolo: this.popoverFlightLogTotalsV.toDateNightSolo,
+            xCountryDay: this.popoverFlightLogTotalsV.toDateXCountryDay,
+            xCountryNight: this.popoverFlightLogTotalsV.toDateXCountryNight,
 
-            instrumentImc: this.overPanelFlightLogTotalsV.toDateInstrumentImc,
-            instrumentSimulated: this.overPanelFlightLogTotalsV.toDateInstrumentSimulated,
-            instrumentFlightSim: this.overPanelFlightLogTotalsV.toDateInstrumentFlightSim,
-            instrumentNoIfrAppr: this.overPanelFlightLogTotalsV.toDateInstrumentNoIfrAppr,
+            instrumentImc: this.popoverFlightLogTotalsV.toDateInstrumentImc,
+            instrumentSimulated: this.popoverFlightLogTotalsV.toDateInstrumentSimulated,
+            instrumentFlightSim: this.popoverFlightLogTotalsV.toDateInstrumentFlightSim,
+            instrumentNoIfrAppr: this.popoverFlightLogTotalsV.toDateInstrumentNoIfrAppr,
 
-            tosLdgsDay: this.overPanelFlightLogTotalsV.toDateTosLdgsDay,
-            tosLdgsNight: this.overPanelFlightLogTotalsV.toDateTosLdgsNight,
+            tosLdgsDay: this.popoverFlightLogTotalsV.toDateTosLdgsDay,
+            tosLdgsNight: this.popoverFlightLogTotalsV.toDateTosLdgsNight,
 
-            total: this.overPanelFlightLogTotalsV.toDateTotal
+            total: this.popoverFlightLogTotalsV.toDateTotal
         }
         this.monthTotalPanelVo = {
-            dayDual: this.overPanelFlightLogTotalsV.monthDayDual,
-            daySolo: this.overPanelFlightLogTotalsV.monthDaySolo,
-            nightDual: this.overPanelFlightLogTotalsV.monthNightDual,
-            nightSolo: this.overPanelFlightLogTotalsV.monthNightSolo,
-            xCountryDay: this.overPanelFlightLogTotalsV.monthXCountryDay,
-            xCountryNight: this.overPanelFlightLogTotalsV.monthXCountryNight,
+            dayDual: this.popoverFlightLogTotalsV.monthDayDual,
+            daySolo: this.popoverFlightLogTotalsV.monthDaySolo,
+            nightDual: this.popoverFlightLogTotalsV.monthNightDual,
+            nightSolo: this.popoverFlightLogTotalsV.monthNightSolo,
+            xCountryDay: this.popoverFlightLogTotalsV.monthXCountryDay,
+            xCountryNight: this.popoverFlightLogTotalsV.monthXCountryNight,
 
-            instrumentImc: this.overPanelFlightLogTotalsV.monthInstrumentImc,
-            instrumentSimulated: this.overPanelFlightLogTotalsV.monthInstrumentSimulated,
-            instrumentFlightSim: this.overPanelFlightLogTotalsV.monthInstrumentFlightSim,
-            instrumentNoIfrAppr: this.overPanelFlightLogTotalsV.monthInstrumentNoIfrAppr,
+            instrumentImc: this.popoverFlightLogTotalsV.monthInstrumentImc,
+            instrumentSimulated: this.popoverFlightLogTotalsV.monthInstrumentSimulated,
+            instrumentFlightSim: this.popoverFlightLogTotalsV.monthInstrumentFlightSim,
+            instrumentNoIfrAppr: this.popoverFlightLogTotalsV.monthInstrumentNoIfrAppr,
 
-            tosLdgsDay: this.overPanelFlightLogTotalsV.monthTosLdgsDay,
-            tosLdgsNight: this.overPanelFlightLogTotalsV.monthTosLdgsNight,
+            tosLdgsDay: this.popoverFlightLogTotalsV.monthTosLdgsDay,
+            tosLdgsNight: this.popoverFlightLogTotalsV.monthTosLdgsNight,
 
-            total: this.overPanelFlightLogTotalsV.monthTotal
+            total: this.popoverFlightLogTotalsV.monthTotal
         }
         this.yearTotalPanelVo = {
-            dayDual: this.overPanelFlightLogTotalsV.yearDayDual,
-            daySolo: this.overPanelFlightLogTotalsV.yearDaySolo,
-            nightDual: this.overPanelFlightLogTotalsV.yearNightDual,
-            nightSolo: this.overPanelFlightLogTotalsV.yearNightSolo,
-            xCountryDay: this.overPanelFlightLogTotalsV.yearXCountryDay,
-            xCountryNight: this.overPanelFlightLogTotalsV.yearXCountryNight,
+            dayDual: this.popoverFlightLogTotalsV.yearDayDual,
+            daySolo: this.popoverFlightLogTotalsV.yearDaySolo,
+            nightDual: this.popoverFlightLogTotalsV.yearNightDual,
+            nightSolo: this.popoverFlightLogTotalsV.yearNightSolo,
+            xCountryDay: this.popoverFlightLogTotalsV.yearXCountryDay,
+            xCountryNight: this.popoverFlightLogTotalsV.yearXCountryNight,
 
-            instrumentImc: this.overPanelFlightLogTotalsV.yearInstrumentImc,
-            instrumentSimulated: this.overPanelFlightLogTotalsV.yearInstrumentSimulated,
-            instrumentFlightSim: this.overPanelFlightLogTotalsV.yearInstrumentFlightSim,
-            instrumentNoIfrAppr: this.overPanelFlightLogTotalsV.yearInstrumentNoIfrAppr,
+            instrumentImc: this.popoverFlightLogTotalsV.yearInstrumentImc,
+            instrumentSimulated: this.popoverFlightLogTotalsV.yearInstrumentSimulated,
+            instrumentFlightSim: this.popoverFlightLogTotalsV.yearInstrumentFlightSim,
+            instrumentNoIfrAppr: this.popoverFlightLogTotalsV.yearInstrumentNoIfrAppr,
 
-            tosLdgsDay: this.overPanelFlightLogTotalsV.yearTosLdgsDay,
-            tosLdgsNight: this.overPanelFlightLogTotalsV.yearTosLdgsNight,
+            tosLdgsDay: this.popoverFlightLogTotalsV.yearTosLdgsDay,
+            tosLdgsNight: this.popoverFlightLogTotalsV.yearTosLdgsNight,
 
-            total: this.overPanelFlightLogTotalsV.yearTotal
+            total: this.popoverFlightLogTotalsV.yearTotal
         }
 
         this.pageTotalPanelVo = {
@@ -655,6 +659,17 @@ export class FlightLogTableComponent implements OnInit {
             total: this.pageTotal
         }
 
+    }
+    get showMonth() {
+        return !!this.popoverFlightLogTotalsV?.monthTotal;
+    }
+
+    get showYear() {
+        return !!this.popoverFlightLogTotalsV?.yearTotal;
+    }
+
+    get showPage() {
+        return !!this.pageRowKey && this.popoverFlightLogTotalsV?._links?.flightLogTotalsV?.href === this.pageRowKey;
     }
 
     hideTotals(event: MouseEvent, key: string) {

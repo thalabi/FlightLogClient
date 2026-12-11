@@ -34,7 +34,7 @@
                 <!-- Replaced manual class with Tailwind interactive hover class -->
                 <span *ngIf="col.field === 'flightDate'" class="underline hover:text-blue-600 cursor-pointer" (click)="
                     displayTotals($event, rowData._links.flightLogTotalsV.href);
-                    totalsOverlayPanel.show($event);
+                    totalsPopover.show($event);
                     ">
                     {{rowData[col.field] | date:'yyyy-MM-dd'}}</span>
                 <span *ngIf="col.field === 'remarks'"><app-abbreviate [text]="rowData[col.field]"
@@ -93,30 +93,67 @@
         (formCancelled)="onCancelPending()"></app-flight-log-form>
 </p-dialog>
 
-<!-- Overlay panel with small tracking style fix -->
-<p-overlayPanel #totalsOverlayPanel [showCloseIcon]="true">
-    <ng-template pTemplate="content">
-        <p-tabView>
-            <p-tabPanel header="To-date Totals">
-                <app-total-panel [totalPanelVo]="toDateTotalPanelVo"></app-total-panel>
-            </p-tabPanel>
-            <p-tabPanel *ngIf="overPanelFlightLogTotalsV.monthTotal"
-                header="Month {{overPanelFlightLogTotalsV.flightDate | date:'yyyy-MM'}}">
-                <app-total-panel [totalPanelVo]="monthTotalPanelVo"></app-total-panel>
-            </p-tabPanel>
-            <p-tabPanel *ngIf="overPanelFlightLogTotalsV.yearTotal"
-                header="Year {{overPanelFlightLogTotalsV.flightDate | date:'yyyy'}}">
-                <app-total-panel [totalPanelVo]="yearTotalPanelVo"></app-total-panel>
-            </p-tabPanel>
-            <p-tabPanel *ngIf="overPanelFlightLogTotalsV._links.flightLogTotalsV.href === pageRowKey" header="Page">
-                <app-total-panel [totalPanelVo]="pageTotalPanelVo"></app-total-panel>
-            </p-tabPanel>
-        </p-tabView>
-        <div class="mt-2 text-xs text-gray-500">
-            As of {{overPanelFlightLogTotalsV.flightDate | date:'yyyy-MM-dd'}}
+<p-popover #totalsPopover styleClass="border! border-gray-300!">
+    <ng-template #content> <!-- this will recreate the popup and reset the tab to toDate -->
+        <div class="flex flex-col gap-2">
+            <!-- <div class="flex justify-end">
+            <p-button icon="pi pi-times" [text]="true" [rounded]="true" size="small" severity="secondary"
+                ariaLabel="Close" (onClick)="totalsPopover.hide()" />
+        </div> -->
+
+            <p-tabs value="toDate">
+                <p-tablist>
+                    <p-tab value="toDate" class="not-data-[p-active=true]:bg-neutral-100!">To-date</p-tab>
+
+                    @if (showMonth) {
+                    <p-tab value="month" class="not-data-[p-active=true]:bg-neutral-100!">
+                        Month {{ popoverFlightLogTotalsV.flightDate | date:'yyyy-MM' }}
+                    </p-tab>
+                    }
+                    @if (showYear) {
+                    <p-tab value="year" class="not-data-[p-active=true]:bg-neutral-100!">
+                        Year {{ popoverFlightLogTotalsV.flightDate | date:'yyyy' }}
+                    </p-tab>
+                    }
+                    @if (showPage) {
+                    <p-tab value="page" class="not-data-[p-active=true]:bg-neutral-100!">
+                        Page
+                    </p-tab>
+                    }
+                </p-tablist>
+
+                <p-tabpanels>
+                    <p-tabpanel value="toDate">
+                        <app-total-panel [totalPanelVo]="toDateTotalPanelVo" />
+                    </p-tabpanel>
+
+                    @if (showMonth) {
+                    <p-tabpanel value="month">
+                        <app-total-panel [totalPanelVo]="monthTotalPanelVo" />
+                    </p-tabpanel>
+                    }
+                    @if (showYear) {
+                    <p-tabpanel value="year">
+                        <app-total-panel [totalPanelVo]="yearTotalPanelVo" />
+                    </p-tabpanel>
+                    }
+                    @if (showPage) {
+                    <p-tabpanel value="page">
+                        <app-total-panel [totalPanelVo]="pageTotalPanelVo" />
+                    </p-tabpanel>
+                    }
+                </p-tabpanels>
+            </p-tabs>
+
+            <div class="text-xs text-gray-500">
+                As of {{ popoverFlightLogTotalsV.flightDate | date:'yyyy-MM-dd' }}
+            </div>
         </div>
     </ng-template>
-</p-overlayPanel>
+</p-popover>
+
+
+
 
 <!-- Pending Table Dialog Modifiers -->
 <p-dialog [(visible)]="displayDialogPendingTable" [responsive]="true" showEffect="fade" [modal]="true">
