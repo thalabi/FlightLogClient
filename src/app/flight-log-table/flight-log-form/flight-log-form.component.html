@@ -1,21 +1,21 @@
 <form [formGroup]="flightLogForm" (ngSubmit)="onSubmit()" novalidate>
-    <div class="grid grid-cols-12 gap-y-3 gap-x-4 text-sm">
+    <div class="grid grid-cols-12 gap-y-1 gap-x-4 text-sm">
         <!-- line 1 -->
         <div class="col-span-12 flex items-center gap-1">
-            <label for="flightDate" class="w-36 shrink-0 font-medium text-slate-700">Flight date</label>
+            <label for="flightDate" class="w-30 shrink-0 font-medium text-slate-700">Flight date</label>
             <p-datepicker formControlName="flightDate" inputId="flightDate" dateFormat="yy-mm-dd" [showIcon]="true"
                 [readonlyInput]="true" [showOnFocus]="false" class="flex-1 min-w-0" size="small" />
         </div>
 
         <!-- line 2 -->
         <div class="col-span-6 flex items-center gap-1">
-            <label for="makeModel" class="w-36 shrink-0 font-medium text-slate-700">Make and model</label>
+            <label for="makeModel" class="w-30 shrink-0 font-medium text-slate-700">Make and model</label>
             <p-select formControlName="makeModel" [options]="makeModelSelectItemArray" inputId="makeModel"
                 class="w-48 min-h-[1.8rem]" class="w-48 min-h-[1.8rem]"
                 panelStyleClass="max-w-48! [&_.p-select-option]:whitespace-normal!" />
         </div>
         <div class="col-span-6 flex items-center gap-1">
-            <label for="registration" class="w-36 shrink-0 font-medium text-slate-700">Registration</label>
+            <label for="registration" class="w-30 shrink-0 font-medium text-slate-700">Registration</label>
             <p-select formControlName="registration" [options]="registrationSelectItemArray" inputId="registration"
                 class="w-48 min-h-[1.8rem]" class="w-48 min-h-[1.8rem]"
                 panelStyleClass="max-w-48! [&_.p-select-option]:whitespace-normal!" />
@@ -23,19 +23,19 @@
 
         <!-- line 3 -->
         <div class="col-span-6 flex items-center gap-1">
-            <label for="pic" class="w-36 shrink-0 font-medium text-slate-700">Pilot-in-command</label>
+            <label for="pic" class="w-30 shrink-0 font-medium text-slate-700">Pilot-in-command</label>
             <p-select formControlName="pic" [options]="pilotSelectItemArray" inputId="pic" class="w-48 min-h-[1.8rem]"
                 class="w-48 min-h-[1.8rem]" panelStyleClass="max-w-48! [&_.p-select-option]:whitespace-normal!" />
         </div>
         <div class="col-span-6 flex items-center gap-1">
-            <label for="coPilot" class="w-36 shrink-0 font-medium text-slate-700">Co-pilot</label>
+            <label for="coPilot" class="w-30 shrink-0 font-medium text-slate-700">Co-pilot</label>
             <p-select formControlName="coPilot" [options]="pilotSelectItemArray" inputId="coPilot"
                 class="w-48 min-h-[1.8rem]" panelStyleClass="max-w-48! [&_.p-select-option]:whitespace-normal!" />
         </div>
 
         <!-- line 4 -->
         <div class="col-span-6 flex items-center gap-1">
-            <label for="routeFrom" class="w-36 shrink-0 font-medium text-slate-700">From</label>
+            <label for="routeFrom" class="w-30 shrink-0 font-medium text-slate-700">From</label>
             <p-autoComplete formControlName="fromAirport" id="fromAirport" [suggestions]="filteredAirportArray"
                 (completeMethod)="searchAirport($event)" [field]="'identifier'" size="small" [forceSelection]="true"
                 [readonly]="crudMode == 'Delete'" class="flex-1 min-w-0 max-w-40!" panelStyleClass="max-w-40!">
@@ -47,7 +47,7 @@
             </p-autoComplete>
         </div>
         <div class="col-span-6 flex items-center gap-1">
-            <label for="routeTo" class="w-36 shrink-0 font-medium text-slate-700">To</label>
+            <label for="routeTo" class="w-30 shrink-0 font-medium text-slate-700">To</label>
             <p-autoComplete formControlName="toAirport" id="toAirport" [suggestions]="filteredAirportArray"
                 (completeMethod)="searchAirport($event)" [field]="'identifier'" size="small" [forceSelection]="true"
                 [readonly]="crudMode == 'Delete'" class="flex-1 min-w-0 max-w-40!" panelStyleClass="max-w-40!">
@@ -61,14 +61,14 @@
 
         <!-- line 5 -->
         <div class="col-span-12 flex items-start gap-1">
-            <label for="remarks" class="w-36 shrink-0 pt-2 font-medium text-slate-700">Remarks</label>
+            <label for="remarks" class="w-30 shrink-0 pt-2 font-medium text-slate-700">Remarks</label>
             <textarea pTextarea formControlName="remarks" [rows]="3" [maxLength]="128" [autoResize]="true" id="remarks"
                 class="flex-1 min-w-0 border border-slate-300 p-2 focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm"></textarea>
         </div>
 
         <!-- line 6 -->
         <div class="col-span-6 flex items-start gap-1">
-            <label for="dayDual" class="w-36 shrink-0 pt-1.5 font-medium text-slate-700">Day dual</label>
+            <label for="dayDual" class="w-30 shrink-0 pt-1.5 font-medium text-slate-700">Day dual</label>
             <div class="flex-1 min-w-0">
                 <input type="text" id="dayDual" formControlName="dayDual" regexValidator="^\d*(\.\d{0,1}){0,1}$"
                     class="w-full border border-slate-300 rounded-md px-3 py-1.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
@@ -77,7 +77,7 @@
             </div>
         </div>
         <div class="col-span-6 flex items-start gap-1">
-            <label for="daySolo" class="w-36 shrink-0 pt-1.5 font-medium text-slate-700">Day solo</label>
+            <label for="daySolo" class="w-30 shrink-0 pt-1.5 font-medium text-slate-700">Day solo</label>
             <div class="flex-1 min-w-0">
                 <input pInputText id="daySolo" formControlName="daySolo" regexValidator="^\d*(\.\d{0,1}){0,1}$"
                     class="w-full border border-slate-300 rounded-md px-3 py-1.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
@@ -88,7 +88,7 @@
 
         <!-- line 7 -->
         <div class="col-span-6 flex items-start gap-1">
-            <label for="nightDual" class="w-36 shrink-0 pt-1.5 font-medium text-slate-700">Night dual</label>
+            <label for="nightDual" class="w-30 shrink-0 pt-1.5 font-medium text-slate-700">Night dual</label>
             <div class="flex-1 min-w-0">
                 <input pInputText id="nightDual" formControlName="nightDual" regexValidator="^\d*(\.\d{0,1}){0,1}$"
                     class="w-full border border-slate-300 rounded-md px-3 py-1.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
@@ -97,7 +97,7 @@
             </div>
         </div>
         <div class="col-span-6 flex items-start gap-1">
-            <label for="nightSolo" class="w-36 shrink-0 pt-1.5 font-medium text-slate-700">Night solo</label>
+            <label for="nightSolo" class="w-30 shrink-0 pt-1.5 font-medium text-slate-700">Night solo</label>
             <div class="flex-1 min-w-0">
                 <input pInputText id="nightSolo" formControlName="nightSolo" regexValidator="^\d*(\.\d{0,1}){0,1}$"
                     class="w-full border border-slate-300 rounded-md px-3 py-1.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
@@ -108,7 +108,7 @@
 
         <!-- line 8 -->
         <div class="col-span-6 flex items-start gap-1">
-            <label for="instrumentImc" class="w-36 shrink-0 pt-1.5 font-medium text-slate-700">Inst IMC</label>
+            <label for="instrumentImc" class="w-30 shrink-0 pt-1.5 font-medium text-slate-700">Inst IMC</label>
             <div class="flex-1 min-w-0">
                 <input pInputText id="instrumentImc" formControlName="instrumentImc"
                     regexValidator="^\d*(\.\d{0,1}){0,1}$"
@@ -118,7 +118,7 @@
             </div>
         </div>
         <div class="col-span-6 flex items-start gap-1">
-            <label for="instrumentFlightSim" class="w-36 shrink-0 pt-1.5 font-medium text-slate-700">Inst
+            <label for="instrumentFlightSim" class="w-30 shrink-0 pt-1.5 font-medium text-slate-700">Inst
                 simulated</label>
             <div class="flex-1 min-w-0">
                 <input pInputText id="instrumentFlightSim" formControlName="instrumentFlightSim"
@@ -131,7 +131,7 @@
 
         <!-- line 9 -->
         <div class="col-span-6 flex items-start gap-1">
-            <label for="instrumentSimulated" class="w-36 shrink-0 pt-1.5 font-medium text-slate-700">Inst flight
+            <label for="instrumentSimulated" class="w-30 shrink-0 pt-1.5 font-medium text-slate-700">Inst flight
                 sim</label>
             <div class="flex-1 min-w-0">
                 <input pInputText id="instrumentSimulated" formControlName="instrumentSimulated"
@@ -142,7 +142,7 @@
             </div>
         </div>
         <div class="col-span-6 flex items-start gap-1">
-            <label for="instrumentNoIfrAppr" class="w-36 shrink-0 pt-1.5 font-medium text-slate-700">Inst # IFR
+            <label for="instrumentNoIfrAppr" class="w-30 shrink-0 pt-1.5 font-medium text-slate-700">Inst # IFR
                 appr</label>
             <div class="flex-1 min-w-0">
                 <input pInputText id="instrumentNoIfrAppr" formControlName="instrumentNoIfrAppr" regexValidator="^\d*$"
@@ -154,7 +154,7 @@
 
         <!-- line 10 -->
         <div class="col-span-6 flex items-start gap-1">
-            <label for="xCountryDay" class="w-36 shrink-0 pt-1.5 font-medium text-slate-700">X-cty day</label>
+            <label for="xCountryDay" class="w-30 shrink-0 pt-1.5 font-medium text-slate-700">X-cty day</label>
             <div class="flex-1 min-w-0">
                 <input pInputText id="xCountryDay" formControlName="xCountryDay" regexValidator="^\d*(\.\d{0,1}){0,1}$"
                     class="w-full border border-slate-300 rounded-md px-3 py-1.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
@@ -163,7 +163,7 @@
             </div>
         </div>
         <div class="col-span-6 flex items-start gap-1">
-            <label for="xCountryNight" class="w-36 shrink-0 pt-1.5 font-medium text-slate-700">X-cty night</label>
+            <label for="xCountryNight" class="w-30 shrink-0 pt-1.5 font-medium text-slate-700">X-cty night</label>
             <div class="flex-1 min-w-0">
                 <input pInputText id="xCountryNight" formControlName="xCountryNight"
                     regexValidator="^\d*(\.\d{0,1}){0,1}$"
@@ -175,7 +175,7 @@
 
         <!-- line 11 -->
         <div class="col-span-6 flex items-start gap-1">
-            <label for="tosLdgsDay" class="w-36 shrink-0 pt-1.5 font-medium text-slate-700">T/Os & ldgs day</label>
+            <label for="tosLdgsDay" class="w-30 shrink-0 pt-1.5 font-medium text-slate-700">T/Os & ldgs day</label>
             <div class="flex-1 min-w-0">
                 <input pInputText id="tosLdgsDay" formControlName="tosLdgsDay" regexValidator="^\d*$"
                     class="w-full border border-slate-300 rounded-md px-3 py-1.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
@@ -184,7 +184,7 @@
             </div>
         </div>
         <div class="col-span-6 flex items-start gap-1">
-            <label for="tosLdgsNight" class="w-36 shrink-0 pt-1.5 font-medium text-slate-700">T/Os & ldgs night</label>
+            <label for="tosLdgsNight" class="w-30 shrink-0 pt-1.5 font-medium text-slate-700">T/Os & ldgs night</label>
             <div class="flex-1 min-w-0">
                 <input pInputText id="tosLdgsNight" formControlName="tosLdgsNight" regexValidator="^\d*$"
                     class="w-full border border-slate-300 rounded-md px-3 py-1.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" />

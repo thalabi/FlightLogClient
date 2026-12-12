@@ -81,16 +81,21 @@
 </div>
 
 <!-- Dialog Modules -->
-<p-dialog header="{{crudMode}}" [(visible)]="displayDialog" [responsive]="true" showEffect="fade" [modal]="true"
-    [maximizable]="true">
+<p-dialog [(visible)]="displayDialog" [modal]="true" [maximizable]="true" styleClass="[&_.p-dialog-header]:pb-1!">
+    <ng-template #header>
+        <div class="text-sm font-bold">{{crudMode}}</div>
+    </ng-template>
     <p-messages></p-messages>
     <app-backend-stacktrace-display></app-backend-stacktrace-display>
     <app-flight-log-form [crudMode]="crudMode" [flightLog]="crudFlightLog" (formSubmitted)="onSubmit($event)"
         (formCancelled)="onCancel()"></app-flight-log-form>
 </p-dialog>
 
-<p-dialog header="Add (from pending)" [(visible)]="displayDialogPendingEntry" [responsive]="true" showEffect="fade"
-    [modal]="true" [maximizable]="true">
+<p-dialog [(visible)]="displayDialogPendingEntry" [modal]="true" [maximizable]="true"
+    styleClass="[&_.p-dialog-header]:pb-1!">
+    <ng-template #header>
+        <div class="text-sm font-bold">Add (from pending)</div>
+    </ng-template>
     <p-messages></p-messages>
     <app-backend-stacktrace-display></app-backend-stacktrace-display>
     <app-flight-log-form [crudMode]="crudEnum.ADD" [flightLog]="crudFlightLog" (formSubmitted)="onSubmitPending($event)"
@@ -156,11 +161,8 @@
     </ng-template>
 </p-popover>
 
-
-
-
-<!-- Pending Table Dialog Modifiers -->
-<p-dialog [(visible)]="displayDialogPendingTable" [responsive]="true" showEffect="fade" [modal]="true">
+<!-- Pending Flights -->
+<p-dialog [(visible)]="displayDialogPendingTable" [modal]="true" styleClass="[&_.p-dialog-header]:pb-1!">
     <ng-template pTemplate="header">
         <div class="w-full text-center font-bold text-lg">
             Pending Flights
@@ -188,7 +190,12 @@
                 <td>{{flightLogPending.flightTime}}</td>
                 <td>{{flightLogPending.registration}}</td>
                 <td>{{flightLogPending.makeModel}}</td>
-                <td></td>
+                <td>
+                    <button pButton type="button" (click)="onPendingAdd(flightLogPending)" icon="pi pi-plus"
+                        style="background-color: transparent; border: none; color: darkgreen;"></button>
+                    <button pButton type="button" (click)="onPendingDelete(flightLogPending)" icon="pi pi-trash"
+                        style="background-color: transparent; border: none; color: orangered;"></button>
+                </td>
             </tr>
         </ng-template>
     </p-table>
