@@ -1,84 +1,88 @@
-<p-table *ngIf="firstRowOfTable >= 0" [value]="flightLogTotalsVs" [dataKey]="'_links.flightLogTotalsV.href'"
-    [lazy]="true" [rows]="ROWS_PER_PAGE" [paginator]="true" [totalRecords]="page.totalElements"
-    [rowsPerPageOptions]="[5,10,15,20]" (onLazyLoad)="onLazyLoad($event)" [selectionMode]="'single'"
-    [(selection)]="selectedFlightLogTotalsV" (onRowSelect)="onRowSelect($event)" (onRowUnselect)="onRowUnselect($event)"
-    [first]="firstRowOfTable" [loading]="loadingStatus" [showGridlines]="true" styleClass="bordered-paginator"
-    size="small" #dt>
+<div class="text-sm">
+    <p-table *ngIf="firstRowOfTable >= 0" [value]="flightLogTotalsVs" [dataKey]="'_links.flightLogTotalsV.href'"
+        [lazy]="true" [rows]="ROWS_PER_PAGE" [paginator]="true" [totalRecords]="page.totalElements"
+        [rowsPerPageOptions]="[5,10,15,20]" (onLazyLoad)="onLazyLoad($event)" [selectionMode]="'single'"
+        [(selection)]="selectedFlightLogTotalsV" (onRowSelect)="onRowSelect($event)"
+        (onRowUnselect)="onRowUnselect($event)" [first]="firstRowOfTable" [loading]="loadingStatus"
+        [showGridlines]="true" styleClass="bordered-paginator" size="small" #dt>
 
-    <!-- Caption Component -->
-    <ng-template pTemplate="caption">
-        <div class="text-right -mx-2 -my-1.5 bg-neutral-100 px-4 py-3 ">
-            <p-multiSelect [options]="columnOptions" [(ngModel)]="cols" [maxSelectedLabels]="99"></p-multiSelect>
-        </div>
-    </ng-template>
+        <!-- Caption Component -->
+        <ng-template pTemplate="caption">
+            <div class="text-right -mx-2 -my-1.5 bg-neutral-100 px-4 py-3 ">
+                <p-multiSelect [options]="columnOptions" [(ngModel)]="cols" [maxSelectedLabels]="99"></p-multiSelect>
+            </div>
+        </ng-template>
 
-    <!-- Header Component -->
-    <ng-template pTemplate="header">
-        <tr>
-            <th *ngFor="let col of cols" [ngStyle]="col.style">
-                <!-- Replaced manual class with Tailwind border utilities -->
-                <span *ngIf="col.tooltipText" [pTooltip]="col.tooltipText" tooltipPosition="top"
-                    class="underline decoration-dotted cursor-help">{{col.header}}</span>
-                <span *ngIf="!col.tooltipText">{{col.header}}</span>
-                <p-columnFilter *ngIf="col.filterable" [type]="col.type" [field]="col.field"
-                    [minFractionDigits]="col.fractionDigits" [maxFractionDigits]="col.fractionDigits" display="menu"
-                    [showOperator]="false" [showAddButton]="false" [hideOnClear]="true"></p-columnFilter>
-            </th>
-        </tr>
-    </ng-template>
+        <!-- Header Component -->
+        <ng-template pTemplate="header">
+            <tr>
+                <th *ngFor="let col of cols" [ngStyle]="col.style">
+                    <!-- Replaced manual class with Tailwind border utilities -->
+                    <span *ngIf="col.tooltipText" [pTooltip]="col.tooltipText" tooltipPosition="top"
+                        class="underline decoration-dotted cursor-help">{{col.header}}</span>
+                    <span *ngIf="!col.tooltipText">{{col.header}}</span>
+                    <p-columnFilter *ngIf="col.filterable" [type]="col.type" [field]="col.field"
+                        [minFractionDigits]="col.fractionDigits" [maxFractionDigits]="col.fractionDigits" display="menu"
+                        [showOperator]="false" [showAddButton]="false" [hideOnClear]="true"></p-columnFilter>
+                </th>
+            </tr>
+        </ng-template>
 
-    <!-- Body Component -->
-    <ng-template pTemplate="body" let-rowData>
-        <tr [pSelectableRow]="rowData">
-            <td *ngFor="let col of cols">
-                <!-- Replaced manual class with Tailwind interactive hover class -->
-                <span *ngIf="col.field === 'flightDate'" class="underline hover:text-blue-600 cursor-pointer" (click)="
+        <!-- Body Component -->
+        <ng-template pTemplate="body" let-rowData>
+            <tr [pSelectableRow]="rowData">
+                <td *ngFor="let col of cols">
+                    <!-- Replaced manual class with Tailwind interactive hover class -->
+                    <span *ngIf="col.field === 'flightDate'" class="underline hover:text-blue-600 cursor-pointer"
+                        (click)="
                     displayTotals($event, rowData._links.flightLogTotalsV.href);
                     totalsPopover.show($event);
                     ">
-                    {{rowData[col.field] | date:'yyyy-MM-dd'}}</span>
-                <span *ngIf="col.field === 'remarks'"><app-abbreviate [text]="rowData[col.field]"
-                        [maxLength]="20"></app-abbreviate></span>
-                <span *ngIf="col.field !== 'flightDate' && col.field !== 'remarks'">{{rowData[col.field]}}</span>
-            </td>
-        </tr>
-    </ng-template>
+                        {{rowData[col.field] | date:'yyyy-MM-dd'}}</span>
+                    <span *ngIf="col.field === 'remarks'"><app-abbreviate [text]="rowData[col.field]"
+                            [maxLength]="20"></app-abbreviate></span>
+                    <span *ngIf="col.field !== 'flightDate' && col.field !== 'remarks'">{{rowData[col.field]}}</span>
+                </td>
+            </tr>
+        </ng-template>
 
-    <!-- Summary / Footer Component -->
-    <ng-template pTemplate="summary">
-        <div
-            class="flex flex-col border border-gray-300 divide-y divide-gray-300 md:flex-row md:items-stretch md:divide-x md:divide-y-0">
-            <div class="flex items-center gap-2 p-3 md:flex-1">
-                <span *ngIf="hasWritePermission" class="flex flex-wrap gap-2">
-                    <button type="button" pButton icon="pi pi-plus" (click)="showDialog(crudEnum.ADD)"
-                        label="Add"></button>
-                    <button *ngIf="pendingRowCount" type="button" pButton icon="pi pi-plus"
-                        (click)="showPendingDialog()" label="Add/delete pending"></button>
-                    <button type="button" pButton icon="pi pi-pencil" (click)="showDialog(crudEnum.UPDATE)"
-                        label="Modify" [disabled]="modifyAndDeleteButtonsDisable"></button>
-                    <button type="button" pButton icon="pi pi-minus" (click)="showDialog(crudEnum.DELETE)"
-                        label="Delete" [disabled]="modifyAndDeleteButtonsDisable"></button>
-                </span>
-            </div>
-
-            <div class="flex items-center justify-end gap-4 p-3 text-sm">
-                <div class="flex flex-wrap items-center gap-4">
-                    <span>Rows: {{page.totalElements}}</span>
-                    <span>Pages: {{page.totalPages}}</span>
-                    <span class="flex items-center gap-2">
-                        Page:
-                        <input type="text" id="pageNumber" [(ngModel)]="pageNumber" maxlength="4" size="3"
-                            class="border border-gray-300 rounded px-1.5 py-0.5 text-center focus:outline-none focus:ring-1 focus:ring-blue-500" />
+        <!-- Summary / Footer Component -->
+        <ng-template pTemplate="summary">
+            <div
+                class="flex flex-col border border-gray-300 divide-y divide-gray-300 md:flex-row md:items-stretch md:divide-x md:divide-y-0">
+                <div class="flex items-center gap-2 p-3 md:flex-1">
+                    <span *ngIf="hasWritePermission" class="flex flex-wrap gap-2">
+                        <button type="button" pButton icon="pi pi-plus" (click)="showDialog(crudEnum.ADD)" label="Add"
+                            class="text-sm"></button>
+                        <button *ngIf="pendingRowCount" type="button" pButton icon="pi pi-plus"
+                            (click)="showPendingDialog()" label="Add/delete pending" class="text-sm"></button>
+                        <button type="button" pButton icon="pi pi-pencil" (click)="showDialog(crudEnum.UPDATE)"
+                            label="Modify" class="text-sm" [disabled]="modifyAndDeleteButtonsDisable"></button>
+                        <button type="button" pButton icon="pi pi-minus" (click)="showDialog(crudEnum.DELETE)"
+                            label="Delete" class="text-sm" [disabled]="modifyAndDeleteButtonsDisable"></button>
                     </span>
-                    <button pButton type="button" label="Go" (click)="onGoToPage()"></button>
+                </div>
+
+                <div class="flex items-center justify-end gap-4 p-3">
+                    <div class="flex flex-wrap items-center gap-4">
+                        <span>Rows: {{page.totalElements}}</span>
+                        <span>Pages: {{page.totalPages}}</span>
+                        <span class="flex items-center gap-2">
+                            Page:
+                            <input type="text" id="pageNumber" [(ngModel)]="pageNumber" maxlength="4" size="3"
+                                class="border border-gray-300 rounded px-1.5 py-0.5 text-center focus:outline-none focus:ring-1 focus:ring-blue-500" />
+                        </span>
+                        <button pButton type="button" label="Go" (click)="onGoToPage()" class="text-sm"></button>
+                    </div>
                 </div>
             </div>
-        </div>
-    </ng-template>
-</p-table>
+        </ng-template>
+    </p-table>
+</div>
 
 <!-- Dialog Modules -->
-<p-dialog header="{{crudMode}}" [(visible)]="displayDialog" [responsive]="true" showEffect="fade" [modal]="true">
+<p-dialog header="{{crudMode}}" [(visible)]="displayDialog" [responsive]="true" showEffect="fade" [modal]="true"
+    [maximizable]="true">
     <p-messages></p-messages>
     <app-backend-stacktrace-display></app-backend-stacktrace-display>
     <app-flight-log-form [crudMode]="crudMode" [flightLog]="crudFlightLog" (formSubmitted)="onSubmit($event)"
@@ -86,7 +90,7 @@
 </p-dialog>
 
 <p-dialog header="Add (from pending)" [(visible)]="displayDialogPendingEntry" [responsive]="true" showEffect="fade"
-    [modal]="true">
+    [modal]="true" [maximizable]="true">
     <p-messages></p-messages>
     <app-backend-stacktrace-display></app-backend-stacktrace-display>
     <app-flight-log-form [crudMode]="crudEnum.ADD" [flightLog]="crudFlightLog" (formSubmitted)="onSubmitPending($event)"
@@ -95,7 +99,7 @@
 
 <p-popover #totalsPopover styleClass="border! border-gray-300!">
     <ng-template #content> <!-- this will recreate the popup and reset the tab to toDate -->
-        <div class="flex flex-col gap-2">
+        <div class="flex flex-col gap-2 text-sm">
             <!-- <div class="flex justify-end">
             <p-button icon="pi pi-times" [text]="true" [rounded]="true" size="small" severity="secondary"
                 ariaLabel="Close" (onClick)="totalsPopover.hide()" />

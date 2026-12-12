@@ -1,7 +1,5 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
-import { CalendarModule } from 'primeng/calendar';
 import { AutoCompleteModule } from 'primeng/autocomplete';
-import { DropdownModule } from 'primeng/dropdown';
 import { SelectItem } from 'primeng/api';
 import { GenericEntityService } from '../../service/generic-entity.service';
 import { IGenericEntityResponse } from '../../response/i-generic-entity-response';
@@ -15,10 +13,13 @@ import { FlightLogHelper } from '../flight-log-table-helper';
 import { CrudEnum } from '../../crud-enum';
 import { FlightLog } from '../../domain/flight-log';
 import { ButtonModule } from 'primeng/button';
-
+import { DatePickerModule } from 'primeng/datepicker';
+import { SelectModule } from 'primeng/select';
+import { TextareaModule } from 'primeng/textarea';
+import { RegexValidatorDirective } from '../../validator/regex-validator.directive';
 @Component({
     selector: 'app-flight-log-form',
-    imports: [ReactiveFormsModule, ButtonModule, CalendarModule, DropdownModule, AutoCompleteModule],
+    imports: [ReactiveFormsModule, RegexValidatorDirective, ButtonModule, DatePickerModule, SelectModule, TextareaModule, AutoCompleteModule],
     templateUrl: './flight-log-form.component.html',
     styleUrls: ['./flight-log-form.component.css']
 })
