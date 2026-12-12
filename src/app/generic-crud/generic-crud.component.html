@@ -1,81 +1,84 @@
-<p-table [value]="rowArray" [columns]="fieldAttributesArray" [dataKey]="'_links.self.href'" [lazy]="true"
-    [rows]="ROWS_PER_PAGE" [paginator]="true" [totalRecords]="page.totalElements" [rowsPerPageOptions]="[5,10,20]"
-    (onLazyLoad)="onLazyLoad($event)" [selectionMode]="'single'" [(selection)]="selectedRow"
-    (onRowSelect)="onRowSelect($event)" [responsive]="true" [first]="firstRowOfTable" [loading]="loadingStatus"
-    sortField="{{formAttributes.defaultSortColumn}}" [resetPageOnSort]="false" [showGridlines]="true"
-    styleClass="bordered-paginator" size="small" #dt>
+<div class="text-sm">
+    <p-table [value]="rowArray" [columns]="fieldAttributesArray" [dataKey]="'_links.self.href'" [lazy]="true"
+        [rows]="ROWS_PER_PAGE" [paginator]="true" [totalRecords]="page.totalElements" [rowsPerPageOptions]="[5,10,20]"
+        (onLazyLoad)="onLazyLoad($event)" [selectionMode]="'single'" [(selection)]="selectedRow"
+        (onRowSelect)="onRowSelect($event)" [responsive]="true" [first]="firstRowOfTable" [loading]="loadingStatus"
+        sortField="{{formAttributes.defaultSortColumn}}" [resetPageOnSort]="false" [showGridlines]="true"
+        styleClass="bordered-paginator" size="small" #dt>
 
-    @if (formAttributes.formTitle) {
-    <ng-template pTemplate="caption">
-        <div class="-mx-2 -my-1.5 bg-neutral-100 px-4 py-3 font-bold">
-            {{ formAttributes.formTitle }}
-        </div>
-    </ng-template>
-    }
-
-    <ng-template pTemplate="header" let-columns>
-        <tr>
-            @for (fieldAttributes of columns; track fieldAttributes.columnName) {
-            <th [pSortableColumn]="fieldAttributes.columnName" [ngStyle]="fieldAttributes.headerStyle">
-
-                {{fieldAttributes.header}}<p-sortIcon [field]="fieldAttributes.columnName"></p-sortIcon>
-
-                @if (fieldAttributes.filterable) {
-                <p-columnFilter [field]="fieldAttributes.columnName" [type]="fieldAttributes.filterDataType || ''"
-                    [minFractionDigits]="fieldAttributes.fractionDigits || 0"
-                    [maxFractionDigits]="fieldAttributes.fractionDigits || 0" display="menu" [showOperator]="false"
-                    [showAddButton]="false" [hideOnClear]="true"></p-columnFilter>
-                }
-            </th>
-            }
-        </tr>
-    </ng-template>
-
-    <ng-template pTemplate="body" let-rowData let-columns="columns">
-        <tr [pSelectableRow]="rowData">
-            @for (fieldAttributes of columns; track fieldAttributes.columnName) {
-            <td>
-                @switch (fieldAttributes.pipe) {
-                @case ('date-yyyy-mm-dd') {
-                <span>{{ rowData[fieldAttributes.columnName] | date:'yyyy-MM-dd' }}</span>
-                }
-                @case ('password') {
-                <span>{{ rowData[fieldAttributes.columnName] | password }}</span>
-                }
-                @default {
-                <span>{{ rowData[fieldAttributes.columnName] }}</span>
-                }
-                }
-            </td>
-            }
-        </tr>
-    </ng-template>
-
-    <ng-template pTemplate="summary">
-        <div
-            class="flex flex-col border border-gray-300 divide-y divide-gray-300 md:flex-row md:items-stretch md:divide-x md:divide-y-0">
-            <div class="flex items-center gap-2 p-3 md:flex-1">
-                @if (hasWritePermission) {
-                <button type="button" pButton icon="pi pi-plus" (click)="showDialog(crudEnum.ADD)" label="Add"></button>
-                <button type="button" pButton icon="pi pi-pencil" class="ml-2" (click)="showDialog(crudEnum.UPDATE)"
-                    label="Modify" [disabled]="modifyAndDeleteButtonsDisable"></button>
-                <button type="button" pButton icon="pi pi-minus" class="ml-2" (click)="showDialog(crudEnum.DELETE)"
-                    label="Delete" [disabled]="modifyAndDeleteButtonsDisable"></button>
-                }
+        @if (formAttributes.formTitle) {
+        <ng-template pTemplate="caption">
+            <div class="-mx-2 -my-1.5 bg-neutral-100 px-4 py-3 font-bold">
+                {{ formAttributes.formTitle }}
             </div>
-            <div class="flex items-center justify-end gap-4 p-3 text-sm">
-                <span>Rows: {{ page.totalElements }}</span>
-                <span>Pages: {{ page.totalPages }}</span>
-                <span class="flex items-center gap-2">
-                    Page:
-                    <input type="text" id="pageNumber" [(ngModel)]="pageNumber" maxlength="4" size="3"
-                        class="border px-2 py-0.5" />
-                </span>
-                <button pButton type="button" label="Go" (click)="onGoToPage()"></button>
+        </ng-template>
+        }
+
+        <ng-template pTemplate="header" let-columns>
+            <tr>
+                @for (fieldAttributes of columns; track fieldAttributes.columnName) {
+                <th [pSortableColumn]="fieldAttributes.columnName" [ngStyle]="fieldAttributes.headerStyle">
+
+                    {{fieldAttributes.header}}<p-sortIcon [field]="fieldAttributes.columnName"></p-sortIcon>
+
+                    @if (fieldAttributes.filterable) {
+                    <p-columnFilter [field]="fieldAttributes.columnName" [type]="fieldAttributes.filterDataType || ''"
+                        [minFractionDigits]="fieldAttributes.fractionDigits || 0"
+                        [maxFractionDigits]="fieldAttributes.fractionDigits || 0" display="menu" [showOperator]="false"
+                        [showAddButton]="false" [hideOnClear]="true"></p-columnFilter>
+                    }
+                </th>
+                }
+            </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-rowData let-columns="columns">
+            <tr [pSelectableRow]="rowData">
+                @for (fieldAttributes of columns; track fieldAttributes.columnName) {
+                <td>
+                    @switch (fieldAttributes.pipe) {
+                    @case ('date-yyyy-mm-dd') {
+                    <span>{{ rowData[fieldAttributes.columnName] | date:'yyyy-MM-dd' }}</span>
+                    }
+                    @case ('password') {
+                    <span>{{ rowData[fieldAttributes.columnName] | password }}</span>
+                    }
+                    @default {
+                    <span>{{ rowData[fieldAttributes.columnName] }}</span>
+                    }
+                    }
+                </td>
+                }
+            </tr>
+        </ng-template>
+
+        <ng-template pTemplate="summary">
+            <div
+                class="flex flex-col border border-gray-300 divide-y divide-gray-300 md:flex-row md:items-stretch md:divide-x md:divide-y-0">
+                <div class="flex items-center gap-2 p-3 md:flex-1">
+                    @if (hasWritePermission) {
+                    <button type="button" pButton icon="pi pi-plus" (click)="showDialog(crudEnum.ADD)" label="Add"
+                        class="text-sm"></button>
+                    <button type="button" pButton icon="pi pi-pencil" class="ml-2" (click)="showDialog(crudEnum.UPDATE)"
+                        label="Modify" class="text-sm" [disabled]="modifyAndDeleteButtonsDisable"></button>
+                    <button type="button" pButton icon="pi pi-minus" class="ml-2" (click)="showDialog(crudEnum.DELETE)"
+                        label="Delete" class="text-sm" [disabled]="modifyAndDeleteButtonsDisable"></button>
+                    }
+                </div>
+                <div class="flex items-center justify-end gap-4 p-3 text-sm">
+                    <span>Rows: {{ page.totalElements }}</span>
+                    <span>Pages: {{ page.totalPages }}</span>
+                    <span class="flex items-center gap-2">
+                        Page:
+                        <input type="text" id="pageNumber" [(ngModel)]="pageNumber" maxlength="4" size="3"
+                            class="border px-2 py-0.5" />
+                    </span>
+                    <button pButton type="button" label="Go" (click)="onGoToPage()" class="text-sm"></button>
+                </div>
             </div>
-        </div>
-    </ng-template>
-</p-table>
+        </ng-template>
+    </p-table>
+</div>
 
 <p-dialog header="{{formAttributes.formTitle}} - {{crudMode}}" [(visible)]="displayDialog" [responsive]="true"
     showEffect="fade" [modal]="true">
