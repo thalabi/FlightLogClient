@@ -7,14 +7,15 @@
         [showGridlines]="true" styleClass="bordered-paginator" size="small" #dt>
 
         <!-- Caption Component -->
-        <ng-template pTemplate="caption">
-            <div class="text-right -mx-2 -my-1.5 bg-neutral-100 px-4 py-3 ">
+        <ng-template #caption>
+            <div class="flex items-center justify-between -mx-2 -my-1.5 bg-neutral-100 px-4 py-3">
+                <span class="font-bold">Log</span>
                 <p-multiSelect [options]="columnOptions" [(ngModel)]="cols" [maxSelectedLabels]="99"></p-multiSelect>
             </div>
         </ng-template>
 
         <!-- Header Component -->
-        <ng-template pTemplate="header">
+        <ng-template #header>
             <tr>
                 <th *ngFor="let col of cols" [ngStyle]="col.style">
                     <!-- Replaced manual class with Tailwind border utilities -->
@@ -29,7 +30,7 @@
         </ng-template>
 
         <!-- Body Component -->
-        <ng-template pTemplate="body" let-rowData>
+        <ng-template #body let-rowData>
             <tr [pSelectableRow]="rowData">
                 <td *ngFor="let col of cols">
                     <!-- Replaced manual class with Tailwind interactive hover class -->
@@ -47,7 +48,7 @@
         </ng-template>
 
         <!-- Summary / Footer Component -->
-        <ng-template pTemplate="summary">
+        <ng-template #summary>
             <div
                 class="flex flex-col border border-gray-300 divide-y divide-gray-300 md:flex-row md:items-stretch md:divide-x md:divide-y-0">
                 <div class="flex items-center gap-2 p-3 md:flex-1">
@@ -80,28 +81,31 @@
     </p-table>
 </div>
 
-<!-- Dialog Modules -->
-<p-dialog [(visible)]="displayDialog" [modal]="true" [maximizable]="true" styleClass="[&_.p-dialog-header]:pb-1!">
-    <ng-template #header>
-        <div class="text-sm font-bold">{{crudMode}}</div>
-    </ng-template>
+<!-- Add/Update/Delete Dialogs -->
+<p-dialog [(visible)]="displayDialog" [modal]="true" [maximizable]="true" header="{{crudMode}}"
+    styleClass="[&_.p-dialog-header]:pb-1!">
+    <!-- <ng-template #header>
+        <div class="font-bold">{{crudMode}}</div>
+    </ng-template> -->
     <p-messages></p-messages>
     <app-backend-stacktrace-display></app-backend-stacktrace-display>
     <app-flight-log-form [crudMode]="crudMode" [flightLog]="crudFlightLog" (formSubmitted)="onSubmit($event)"
         (formCancelled)="onCancel()"></app-flight-log-form>
 </p-dialog>
 
-<p-dialog [(visible)]="displayDialogPendingEntry" [modal]="true" [maximizable]="true"
+<!-- Add from Pending Dialog -->
+<p-dialog [(visible)]="displayDialogPendingEntry" [modal]="true" [maximizable]="true" header="Add (from pending)"
     styleClass="[&_.p-dialog-header]:pb-1!">
-    <ng-template #header>
+    <!-- <ng-template #header>
         <div class="text-sm font-bold">Add (from pending)</div>
-    </ng-template>
+    </ng-template> -->
     <p-messages></p-messages>
     <app-backend-stacktrace-display></app-backend-stacktrace-display>
     <app-flight-log-form [crudMode]="crudEnum.ADD" [flightLog]="crudFlightLog" (formSubmitted)="onSubmitPending($event)"
         (formCancelled)="onCancelPending()"></app-flight-log-form>
 </p-dialog>
 
+<!-- Totals Popover -->
 <p-popover #totalsPopover styleClass="border! border-gray-300!">
     <ng-template #content> <!-- this will recreate the popup and reset the tab to toDate -->
         <div class="flex flex-col gap-2 text-sm">
@@ -162,41 +166,46 @@
 </p-popover>
 
 <!-- Pending Flights -->
-<p-dialog [(visible)]="displayDialogPendingTable" [modal]="true" styleClass="[&_.p-dialog-header]:pb-1!">
-    <ng-template pTemplate="header">
-        <div class="w-full text-center font-bold text-lg">
-            Pending Flights
-        </div>
-    </ng-template>
+<p-dialog [(visible)]="displayDialogPendingTable" [modal]="true" header="Pending Flights"
+    styleClass="[&_.p-dialog-header]:pb-1!">
 
-    <p-table [value]="flightLogPendingArray" dataKey="_links.self.href" editMode="row" [loading]="loadingStatus">
-        <ng-template pTemplate="header">
-            <tr>
-                <th>Date</th>
-                <th>From</th>
-                <th>To</th>
-                <th>Flt Time</th>
-                <th>Reg</th>
-                <th>Mk Mdl</th>
-                <th></th>
-            </tr>
-        </ng-template>
+    <div class="text-sm">
+        <p-table [value]="flightLogPendingArray" dataKey="_links.self.href" editMode="row" [loading]="loadingStatus"
+            [showGridlines]="true" size="small">
 
-        <ng-template pTemplate="body" let-flightLogPending>
-            <tr [pEditableRow]="flightLogPending">
-                <td>{{flightLogPending.flightDate | date:'yyyy-MM-dd'}}</td>
-                <td>{{flightLogPending.routeFrom}}</td>
-                <td>{{flightLogPending.routeTo}}</td>
-                <td>{{flightLogPending.flightTime}}</td>
-                <td>{{flightLogPending.registration}}</td>
-                <td>{{flightLogPending.makeModel}}</td>
-                <td>
-                    <button pButton type="button" (click)="onPendingAdd(flightLogPending)" icon="pi pi-plus"
-                        style="background-color: transparent; border: none; color: darkgreen;"></button>
-                    <button pButton type="button" (click)="onPendingDelete(flightLogPending)" icon="pi pi-trash"
-                        style="background-color: transparent; border: none; color: orangered;"></button>
-                </td>
-            </tr>
-        </ng-template>
-    </p-table>
+            <!-- <ng-template #caption>
+                <div class="-mx-2 -my-1.5 bg-neutral-100 px-4 py-3 font-bold">
+                    Pending Flights
+                </div>
+            </ng-template> -->
+            <ng-template #header>
+                <tr>
+                    <th>Date</th>
+                    <th>From</th>
+                    <th>To</th>
+                    <th>Flt Time</th>
+                    <th>Reg</th>
+                    <th>Mk Mdl</th>
+                    <th></th>
+                </tr>
+            </ng-template>
+
+            <ng-template #body let-flightLogPending>
+                <tr [pEditableRow]="flightLogPending">
+                    <td>{{flightLogPending.flightDate | date:'yyyy-MM-dd'}}</td>
+                    <td>{{flightLogPending.routeFrom}}</td>
+                    <td>{{flightLogPending.routeTo}}</td>
+                    <td>{{flightLogPending.flightTime}}</td>
+                    <td>{{flightLogPending.registration}}</td>
+                    <td>{{flightLogPending.makeModel}}</td>
+                    <td>
+                        <button pButton type="button" (click)="onPendingAdd(flightLogPending)" icon="pi pi-plus"
+                            style="background-color: transparent; border: none; color: darkgreen;"></button>
+                        <button pButton type="button" (click)="onPendingDelete(flightLogPending)" icon="pi pi-trash"
+                            style="background-color: transparent; border: none; color: orangered;"></button>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
 </p-dialog>
