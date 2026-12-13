@@ -1,12 +1,12 @@
 <div class="text-sm">
     <p-table [value]="flightLogYearlyTotalVArray" [scrollable]="true" scrollHeight="25rem" [loading]="loadingFlag"
         [showGridlines]="true" size="small">
-        <ng-template pTemplate="caption">
+        <ng-template #caption>
             <div class="-mx-2 -my-1.5 bg-neutral-100 px-4 py-3 font-bold">
                 Yearly Summary
             </div>
         </ng-template>
-        <ng-template pTemplate="header">
+        <ng-template #header>
             <tr>
                 <th>Year</th>
                 <th>Day Dual</th>
@@ -27,7 +27,7 @@
                 <th>Total</th>
             </tr>
         </ng-template>
-        <ng-template pTemplate="body" let-flightLogYearlyTotalV>
+        <ng-template #body let-flightLogYearlyTotalV>
             <tr>
                 <td>{{flightLogYearlyTotalV.year| date:'yyyy'}}</td>
                 <td>{{flightLogYearlyTotalV.dayDual}}</td>
