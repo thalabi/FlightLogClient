@@ -1,0 +1,5 @@
+@reference "../../../styles.css";
+
+.p-button {
+    @apply text-sm;
+}

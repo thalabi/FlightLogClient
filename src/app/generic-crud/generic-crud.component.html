@@ -1,4 +1,4 @@
-<div class="text-sm">
+<div class="">
     <p-table [value]="rowArray" [columns]="fieldAttributesArray" [dataKey]="'_links.self.href'" [lazy]="true"
         [rows]="ROWS_PER_PAGE" [paginator]="true" [totalRecords]="page.totalElements" [rowsPerPageOptions]="[5,10,20]"
         (onLazyLoad)="onLazyLoad($event)" [selectionMode]="'single'" [(selection)]="selectedRow"
@@ -57,15 +57,15 @@
                 class="flex flex-col border border-gray-300 divide-y divide-gray-300 md:flex-row md:items-stretch md:divide-x md:divide-y-0">
                 <div class="flex items-center gap-2 p-3 md:flex-1">
                     @if (hasWritePermission) {
-                    <button type="button" pButton icon="pi pi-plus" (click)="showDialog(crudEnum.ADD)" label="Add"
-                        class="text-sm"></button>
+                    <button type="button" pButton icon="pi pi-plus" (click)="showDialog(crudEnum.ADD)"
+                        label="Add"></button>
                     <button type="button" pButton icon="pi pi-pencil" class="ml-2" (click)="showDialog(crudEnum.UPDATE)"
-                        label="Modify" class="text-sm" [disabled]="modifyAndDeleteButtonsDisable"></button>
+                        label="Modify" [disabled]="modifyAndDeleteButtonsDisable"></button>
                     <button type="button" pButton icon="pi pi-minus" class="ml-2" (click)="showDialog(crudEnum.DELETE)"
-                        label="Delete" class="text-sm" [disabled]="modifyAndDeleteButtonsDisable"></button>
+                        label="Delete" [disabled]="modifyAndDeleteButtonsDisable"></button>
                     }
                 </div>
-                <div class="flex items-center justify-end gap-4 p-3 text-sm">
+                <div class="flex items-center justify-end gap-4 p-3">
                     <span>Rows: {{ page.totalElements }}</span>
                     <span>Pages: {{ page.totalPages }}</span>
                     <span class="flex items-center gap-2">
@@ -73,14 +73,14 @@
                         <input type="text" id="pageNumber" [(ngModel)]="pageNumber" maxlength="4" size="3"
                             class="border px-2 py-0.5" />
                     </span>
-                    <button pButton type="button" label="Go" (click)="onGoToPage()" class="text-sm"></button>
+                    <button pButton type="button" label="Go" (click)="onGoToPage()"></button>
                 </div>
             </div>
         </ng-template>
     </p-table>
 </div>
 
-<p-dialog header="{{formAttributes.formTitle}} - {{crudMode}}" [(visible)]="displayDialog" [responsive]="true"
+<p-dialog header=" {{formAttributes.formTitle}} - {{crudMode}}" [(visible)]="displayDialog" [responsive]="true"
     showEffect="fade" [modal]="true">
 
     <form [formGroup]="crudForm" (ngSubmit)="onSubmit()" novalidate>
@@ -89,7 +89,7 @@
 
             @for (fieldAttributes of fieldAttributesArray; track fieldAttributes.columnName) {
             <div class="col-span-4 flex items-center">
-                <label [for]="fieldAttributes.columnName" class="text-sm font-medium sm:w-36 sm:shrink-0 sm:pt-2.5">
+                <label [for]="fieldAttributes.columnName" class="sm:w-36 sm:shrink-0 sm:pt-2.5">
                     {{fieldAttributes.header}}
                 </label>
             </div>
@@ -126,16 +126,18 @@
                 }
                 }
 
-                @if (fieldAttributes.mandatory && crudForm.controls[fieldAttributes.columnName].invalid &&
+                @if (fieldAttributes.mandatory &&
+                crudForm.controls[fieldAttributes.columnName].invalid &&
                 crudForm.controls[fieldAttributes.columnName].touched) {
-                <div class="text-xs text-red-600 dark:text-red-400 mt-1 font-medium">
+                <div class="text-xs text-red-600 dark:text-red-400 mt-1">
                     Field is required
                 </div>
                 }
             </div>
             }
 
-            @for (associationAttributes of associationAttributesArray; track associationAttributes.associationTableName)
+            @for (associationAttributes of associationAttributesArray; track
+            associationAttributes.associationTableName)
             {
             <div class="col-span-12 mt-2">
                 <p-pickList [source]="availableAssociationArray" [target]="selectedAssociationArray"
