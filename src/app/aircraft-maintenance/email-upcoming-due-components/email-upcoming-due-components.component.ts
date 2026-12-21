@@ -11,12 +11,11 @@ import { TabViewModule } from 'primeng/tabview';
 import { DatePickerModule } from 'primeng/datepicker';
 import { InputGroupModule } from 'primeng/inputgroup';
 import { InputGroupAddonModule } from 'primeng/inputgroupaddon';
-import { RegexValidatorDirective } from '../../validator/regex-validator.directive';
 import { GlobalMessageService } from '../../service/global-message.service';
 
 @Component({
     selector: 'app-email-upcoming-due-components',
-    imports: [FormsModule, MessagesModule, DatePickerModule, InputGroupModule, InputGroupAddonModule, RegexValidatorDirective, ButtonModule],
+    imports: [FormsModule, MessagesModule, DatePickerModule, InputGroupModule, InputGroupAddonModule, ButtonModule],
     templateUrl: './email-upcoming-due-components.component.html',
     styleUrls: ['./email-upcoming-due-components.component.css'],
     providers: [AircraftComponentService]

@@ -33,18 +33,19 @@ export const FlightLogHelper = {
             toAirport: [{ value: {} as Airport }, Validators.required],
 
             remarks: [''],
-            dayDual: [''],
-            daySolo: [''],
-            nightDual: [''],
-            nightSolo: [''],
-            instrumentSimulated: [''],
-            instrumentFlightSim: [''],
-            xCountryDay: [''],
-            xCountryNight: [''],
-            instrumentImc: [''],
-            instrumentNoIfrAppr: [''],
-            tosLdgsDay: [''],
-            tosLdgsNight: ['']
+            // dayDual: [''],
+            dayDual: ['', [Validators.pattern(/^\d*(\.\d?)?$/)]],
+            daySolo: ['', [Validators.pattern(/^\d*(\.\d?)?$/)]],
+            nightDual: ['', [Validators.pattern(/^\d*(\.\d?)?$/)]],
+            nightSolo: ['', [Validators.pattern(/^\d*(\.\d?)?$/)]],
+            instrumentSimulated: ['', [Validators.pattern(/^\d*(\.\d?)?$/)]],
+            instrumentFlightSim: ['', [Validators.pattern(/^\d*(\.\d?)?$/)]],
+            xCountryDay: ['', [Validators.pattern(/^\d*(\.\d?)?$/)]],
+            xCountryNight: ['', [Validators.pattern(/^\d*(\.\d?)?$/)]],
+            instrumentImc: ['', [Validators.pattern(/^\d*(\.\d?)?$/)]],
+            instrumentNoIfrAppr: ['', [Validators.pattern(/^\d*$/)]],
+            tosLdgsDay: ['', [Validators.pattern(/^\d*$/)]],
+            tosLdgsNight: ['', [Validators.pattern(/^\d*$/)]]
         }, { validators: [createDayOrNightValueValidator()] });
     },
     copyFromFlightLogTotalsV(flightLogTotalsV: IFlightLogTotalsV): FlightLog {

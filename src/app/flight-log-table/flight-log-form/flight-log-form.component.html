@@ -70,8 +70,7 @@
         <div class="col-span-6 flex items-start gap-1">
             <label for="dayDual" class="w-30 shrink-0 pt-1.5 font-medium text-slate-700">Day dual</label>
             <div class="flex-1 min-w-0">
-                <input type="text" id="dayDual" formControlName="dayDual" regexValidator="^\d*(\.\d{0,1}){0,1}$"
-                    class="w-full border border-slate-300 rounded-md px-3 py-1.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+                <input pInputText type="text" id="dayDual" formControlName="dayDual" class="w-full" />
                 <div [hidden]="flightLogForm.controls['dayDual'].valid || flightLogForm.controls['dayDual'].pristine"
                     class="text-red-500 text-xs mt-1">Invalid value</div>
             </div>
@@ -79,8 +78,7 @@
         <div class="col-span-6 flex items-start gap-1">
             <label for="daySolo" class="w-30 shrink-0 pt-1.5 font-medium text-slate-700">Day solo</label>
             <div class="flex-1 min-w-0">
-                <input pInputText id="daySolo" formControlName="daySolo" regexValidator="^\d*(\.\d{0,1}){0,1}$"
-                    class="w-full border border-slate-300 rounded-md px-3 py-1.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+                <input pInputText type="text" id="daySolo" formControlName="daySolo" class="w-full" />
                 <div [hidden]="flightLogForm.controls['daySolo'].valid || flightLogForm.controls['daySolo'].pristine"
                     class="text-red-500 text-xs mt-1">Invalid value</div>
             </div>
@@ -90,8 +88,7 @@
         <div class="col-span-6 flex items-start gap-1">
             <label for="nightDual" class="w-30 shrink-0 pt-1.5 font-medium text-slate-700">Night dual</label>
             <div class="flex-1 min-w-0">
-                <input pInputText id="nightDual" formControlName="nightDual" regexValidator="^\d*(\.\d{0,1}){0,1}$"
-                    class="w-full border border-slate-300 rounded-md px-3 py-1.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+                <input pInputText type="text" id="nightDual" formControlName="nightDual" class="w-full" />
                 <div [hidden]="flightLogForm.controls['nightDual'].valid || flightLogForm.controls['nightDual'].pristine"
                     class="text-red-500 text-xs mt-1">Invalid value</div>
             </div>
@@ -99,8 +96,7 @@
         <div class="col-span-6 flex items-start gap-1">
             <label for="nightSolo" class="w-30 shrink-0 pt-1.5 font-medium text-slate-700">Night solo</label>
             <div class="flex-1 min-w-0">
-                <input pInputText id="nightSolo" formControlName="nightSolo" regexValidator="^\d*(\.\d{0,1}){0,1}$"
-                    class="w-full border border-slate-300 rounded-md px-3 py-1.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+                <input pInputText type="text" id="nightSolo" formControlName="nightSolo" class="w-full" />
                 <div [hidden]="flightLogForm.controls['nightSolo'].valid || flightLogForm.controls['nightSolo'].pristine"
                     class="text-red-500 text-xs mt-1">Invalid value</div>
             </div>
@@ -110,9 +106,7 @@
         <div class="col-span-6 flex items-start gap-1">
             <label for="instrumentImc" class="w-30 shrink-0 pt-1.5 font-medium text-slate-700">Inst IMC</label>
             <div class="flex-1 min-w-0">
-                <input pInputText id="instrumentImc" formControlName="instrumentImc"
-                    regexValidator="^\d*(\.\d{0,1}){0,1}$"
-                    class="w-full border border-slate-300 rounded-md px-3 py-1.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+                <input pInputText type="text" id="instrumentImc" formControlName="instrumentImc" class="w-full" />
                 <div [hidden]="flightLogForm.controls['instrumentImc'].valid || flightLogForm.controls['instrumentImc'].pristine"
                     class="text-red-500 text-xs mt-1">Invalid value</div>
             </div>
@@ -121,9 +115,8 @@
             <label for="instrumentFlightSim" class="w-30 shrink-0 pt-1.5 font-medium text-slate-700">Inst
                 simulated</label>
             <div class="flex-1 min-w-0">
-                <input pInputText id="instrumentFlightSim" formControlName="instrumentFlightSim"
-                    regexValidator="^\d*(\.\d{0,1}){0,1}$"
-                    class="w-full border border-slate-300 rounded-md px-3 py-1.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+                <input pInputText type="text" id="instrumentFlightSim" formControlName="instrumentFlightSim"
+                    class="w-full" />
                 <div [hidden]="flightLogForm.controls['instrumentFlightSim'].valid || flightLogForm.controls['instrumentFlightSim'].pristine"
                     class="text-red-500 text-xs mt-1">Invalid value</div>
             </div>
@@ -134,9 +127,8 @@
             <label for="instrumentSimulated" class="w-30 shrink-0 pt-1.5 font-medium text-slate-700">Inst flight
                 sim</label>
             <div class="flex-1 min-w-0">
-                <input pInputText id="instrumentSimulated" formControlName="instrumentSimulated"
-                    regexValidator="^\d*(\.\d{0,1}){0,1}$"
-                    class="w-full border border-slate-300 rounded-md px-3 py-1.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+                <input pInputText type="text" id="instrumentSimulated" formControlName="instrumentSimulated"
+                    class="w-full" />
                 <div [hidden]="flightLogForm.controls['instrumentSimulated'].valid || flightLogForm.controls['instrumentSimulated'].pristine"
                     class="text-red-500 text-xs mt-1">Invalid value</div>
             </div>
@@ -145,8 +137,8 @@
             <label for="instrumentNoIfrAppr" class="w-30 shrink-0 pt-1.5 font-medium text-slate-700">Inst # IFR
                 appr</label>
             <div class="flex-1 min-w-0">
-                <input pInputText id="instrumentNoIfrAppr" formControlName="instrumentNoIfrAppr" regexValidator="^\d*$"
-                    class="w-full border border-slate-300 rounded-md px-3 py-1.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+                <input pInputText type="text" id="instrumentNoIfrAppr" formControlName="instrumentNoIfrAppr"
+                    class="w-full" />
                 <div [hidden]="flightLogForm.controls['instrumentNoIfrAppr'].valid || flightLogForm.controls['instrumentNoIfrAppr'].pristine"
                     class="text-red-500 text-xs mt-1">Invalid value</div>
             </div>
@@ -156,8 +148,7 @@
         <div class="col-span-6 flex items-start gap-1">
             <label for="xCountryDay" class="w-30 shrink-0 pt-1.5 font-medium text-slate-700">X-cty day</label>
             <div class="flex-1 min-w-0">
-                <input pInputText id="xCountryDay" formControlName="xCountryDay" regexValidator="^\d*(\.\d{0,1}){0,1}$"
-                    class="w-full border border-slate-300 rounded-md px-3 py-1.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+                <input pInputText type="text" id="xCountryDay" formControlName="xCountryDay" class="w-full" />
                 <div [hidden]="flightLogForm.controls['xCountryDay'].valid || flightLogForm.controls['xCountryDay'].pristine"
                     class="text-red-500 text-xs mt-1">Invalid value</div>
             </div>
@@ -165,9 +156,7 @@
         <div class="col-span-6 flex items-start gap-1">
             <label for="xCountryNight" class="w-30 shrink-0 pt-1.5 font-medium text-slate-700">X-cty night</label>
             <div class="flex-1 min-w-0">
-                <input pInputText id="xCountryNight" formControlName="xCountryNight"
-                    regexValidator="^\d*(\.\d{0,1}){0,1}$"
-                    class="w-full border border-slate-300 rounded-md px-3 py-1.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+                <input pInputText type="text" id="xCountryNight" formControlName="xCountryNight" class="w-full" />
                 <div [hidden]="flightLogForm.controls['xCountryNight'].valid || flightLogForm.controls['xCountryNight'].pristine"
                     class="text-red-500 text-xs mt-1">Invalid value</div>
             </div>
@@ -177,8 +166,7 @@
         <div class="col-span-6 flex items-start gap-1">
             <label for="tosLdgsDay" class="w-30 shrink-0 pt-1.5 font-medium text-slate-700">T/Os & ldgs day</label>
             <div class="flex-1 min-w-0">
-                <input pInputText id="tosLdgsDay" formControlName="tosLdgsDay" regexValidator="^\d*$"
-                    class="w-full border border-slate-300 rounded-md px-3 py-1.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+                <input pInputText type="text" id="tosLdgsDay" formControlName="tosLdgsDay" class="w-full" />
                 <div [hidden]="flightLogForm.controls['tosLdgsDay'].valid || flightLogForm.controls['tosLdgsDay'].pristine"
                     class="text-red-500 text-xs mt-1">Invalid value</div>
             </div>
@@ -186,8 +174,7 @@
         <div class="col-span-6 flex items-start gap-1">
             <label for="tosLdgsNight" class="w-30 shrink-0 pt-1.5 font-medium text-slate-700">T/Os & ldgs night</label>
             <div class="flex-1 min-w-0">
-                <input pInputText id="tosLdgsNight" formControlName="tosLdgsNight" regexValidator="^\d*$"
-                    class="w-full border border-slate-300 rounded-md px-3 py-1.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+                <input pInputText type="text" id="tosLdgsNight" formControlName="tosLdgsNight" class="w-full" />
                 <div [hidden]="flightLogForm.controls['tosLdgsNight'].valid || flightLogForm.controls['tosLdgsNight'].pristine"
                     class="text-red-500 text-xs mt-1">Invalid value</div>
             </div>

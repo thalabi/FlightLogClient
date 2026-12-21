@@ -16,10 +16,11 @@ import { ButtonModule } from 'primeng/button';
 import { DatePickerModule } from 'primeng/datepicker';
 import { SelectModule } from 'primeng/select';
 import { TextareaModule } from 'primeng/textarea';
-import { RegexValidatorDirective } from '../../validator/regex-validator.directive';
+import { InputTextModule } from 'primeng/inputtext';
+
 @Component({
     selector: 'app-flight-log-form',
-    imports: [ReactiveFormsModule, RegexValidatorDirective, ButtonModule, DatePickerModule, SelectModule, TextareaModule, AutoCompleteModule],
+    imports: [ReactiveFormsModule, ButtonModule, DatePickerModule, SelectModule, TextareaModule, AutoCompleteModule, InputTextModule],
     templateUrl: './flight-log-form.component.html',
     styleUrls: ['./flight-log-form.component.css']
 })
