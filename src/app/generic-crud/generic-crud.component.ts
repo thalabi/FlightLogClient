@@ -31,12 +31,13 @@ import { DialogModule } from 'primeng/dialog';
 import { ButtonModule } from 'primeng/button';
 import { NgStyle, TitleCasePipe, DatePipe } from '@angular/common';
 import { TableLazyLoadEvent, TableModule } from 'primeng/table';
+import { InputTextModule } from 'primeng/inputtext';
 
 @Component({
     selector: 'app-generic-crud',
     templateUrl: './generic-crud.component.html',
     styleUrls: ['./generic-crud.component.css'],
-    imports: [TableModule, SharedModule, NgStyle, ButtonModule, FormsModule, DialogModule, ReactiveFormsModule, CalendarModule, CheckboxModule, PickListModule, TooltipModule, TitleCasePipe, DatePipe, PasswordMaskPipe]
+    imports: [TableModule, SharedModule, NgStyle, ButtonModule, FormsModule, InputTextModule, DialogModule, ReactiveFormsModule, CalendarModule, CheckboxModule, PickListModule, TooltipModule, TitleCasePipe, DatePipe, PasswordMaskPipe]
 })
 export class GenericCrudComponent implements OnInit {
 
