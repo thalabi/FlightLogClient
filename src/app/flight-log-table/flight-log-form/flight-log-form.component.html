@@ -4,7 +4,7 @@
         <div class="col-span-12 flex items-center gap-1">
             <label for="flightDate" class="w-30 shrink-0 font-medium text-slate-700">Flight date</label>
             <p-datepicker formControlName="flightDate" inputId="flightDate" dateFormat="yy-mm-dd" [showIcon]="true"
-                [readonlyInput]="true" [showOnFocus]="false" class="flex-1 min-w-0" size="small" />
+                [readonlyInput]="true" [showOnFocus]="false" class="flex-1 min-w-0" />
         </div>
 
         <!-- line 2 -->
@@ -37,7 +37,7 @@
         <div class="col-span-6 flex items-center gap-1">
             <label for="routeFrom" class="w-30 shrink-0 font-medium text-slate-700">From</label>
             <p-autoComplete formControlName="fromAirport" id="fromAirport" [suggestions]="filteredAirportArray"
-                (completeMethod)="searchAirport($event)" [field]="'identifier'" size="small" [forceSelection]="true"
+                (completeMethod)="searchAirport($event)" [field]="'identifier'" [forceSelection]="true"
                 [readonly]="crudMode == 'Delete'" class="flex-1 min-w-0 max-w-40!" panelStyleClass="max-w-40!">
                 <ng-template let-airport pTemplate="item">
                     <div class="truncate" [title]="airport.identifier + ' - ' + airport.name">
@@ -49,7 +49,7 @@
         <div class="col-span-6 flex items-center gap-1">
             <label for="routeTo" class="w-30 shrink-0 font-medium text-slate-700">To</label>
             <p-autoComplete formControlName="toAirport" id="toAirport" [suggestions]="filteredAirportArray"
-                (completeMethod)="searchAirport($event)" [field]="'identifier'" size="small" [forceSelection]="true"
+                (completeMethod)="searchAirport($event)" [field]="'identifier'" [forceSelection]="true"
                 [readonly]="crudMode == 'Delete'" class="flex-1 min-w-0 max-w-40!" panelStyleClass="max-w-40!">
                 <ng-template let-airport pTemplate="item">
                     <div class="truncate" [title]="airport.identifier + ' - ' + airport.name">
@@ -63,7 +63,7 @@
         <div class="col-span-12 flex items-start gap-1">
             <label for="remarks" class="w-30 shrink-0 pt-2 font-medium text-slate-700">Remarks</label>
             <textarea pTextarea formControlName="remarks" [rows]="3" [maxLength]="128" [autoResize]="true" id="remarks"
-                class="flex-1 min-w-0 border border-slate-300 p-2 focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm"></textarea>
+                class="flex-1 min-w-0 border border-slate-300 p-2 focus:ring-2 focus:ring-blue-500 focus:outline-none"></textarea>
         </div>
 
         <!-- line 6 -->

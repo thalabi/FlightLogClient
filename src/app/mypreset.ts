@@ -11,7 +11,10 @@ const MyPreset = definePreset(Nora, {
 
             },
             borderRadius: '3px'
-        }
+        },
+        // inputtext: {
+        //     root: { paddingX: '0.25rem', paddingY: '0.12rem' }
+        // }
     },
     semantic: {
         primary: {

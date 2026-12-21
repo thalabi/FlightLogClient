@@ -4,14 +4,14 @@
     <!-- Title -->
     <div>
         <h2 class="text-lg font-semibold">Email upcoming due components</h2>
-        <p class="mt-1 text-sm text-surface-500">
+        <p class="mt-1 text-surface-500">
             Send a list of components due on or before the selected date or airtime hours.
         </p>
     </div>
 
     <!-- Current airtime -->
     <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
-        <span class="text-sm font-medium sm:w-36 sm:shrink-0">Airtime hours</span>
+        <span class=" font-medium sm:w-36 sm:shrink-0">Airtime hours</span>
         @if (airtimeState === 'CURRENT') {
         {{ airtime }}
         } @else if (airtimeState === 'STALE') {
@@ -28,7 +28,7 @@
 
     <!-- To date -->
     <div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-4">
-        <label for="toDueDate" class="text-sm font-medium sm:w-36 sm:shrink-0 sm:pt-2.5">To date</label>
+        <label for="toDueDate" class="font-medium sm:w-36 sm:shrink-0 sm:pt-2.5">To date</label>
         <div class="flex w-full flex-col gap-1 sm:max-w-xs">
             <p-datepicker inputId="toDueDate" name="toDueDate" #toDueDateField="ngModel" [(ngModel)]="toDueDate"
                 dateFormat="yy-mm-dd" [showIcon]="true" iconDisplay="input" [showButtonBar]="true"
@@ -48,7 +48,7 @@
     </div>
     <!-- To hrs due -->
     <div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-4">
-        <label for="toHrsDue" class="text-sm font-medium sm:w-36 sm:shrink-0 sm:pt-2.5">
+        <label for="toHrsDue" class="font-medium sm:w-36 sm:shrink-0 sm:pt-2.5">
             To hours due
         </label>
         <div class="flex w-full flex-col gap-1 sm:max-w-xs">
@@ -67,7 +67,7 @@
 
     <!-- Email -->
     <div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-4">
-        <label for="emailAddress" class="text-sm font-medium sm:w-36 sm:shrink-0 sm:pt-2.5">
+        <label for="emailAddress" class="font-medium sm:w-36 sm:shrink-0 sm:pt-2.5">
             Email address
         </label>
         <div class="flex w-full flex-col gap-1 sm:max-w-xs">

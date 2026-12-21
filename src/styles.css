@@ -3,6 +3,10 @@
 @import "primeicons/primeicons.css";
 @import "tailwindcss-primeui";
 
+html {
+  @apply text-sm;
+}
+
 @layer base {
 
     body,
