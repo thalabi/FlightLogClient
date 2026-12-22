@@ -1,45 +1,43 @@
 <form [formGroup]="flightLogForm" (ngSubmit)="onSubmit()" novalidate>
     <div class="grid grid-cols-12 gap-y-1 gap-x-4">
         <!-- line 1 -->
-        <div class="col-span-12 flex items-center gap-1">
+        <div class="col-span-6 flex items-center gap-1">
             <label for="flightDate" class="w-30 shrink-0 font-medium text-slate-700">Flight date</label>
             <p-datepicker formControlName="flightDate" inputId="flightDate" dateFormat="yy-mm-dd" [showIcon]="true"
                 [readonlyInput]="true" [showOnFocus]="false" class="flex-1 min-w-0" />
         </div>
 
         <!-- line 2 -->
-        <div class="col-span-6 flex items-center gap-1">
+        <div class="col-start-1 col-span-6 flex items-center gap-1">
             <label for="makeModel" class="w-30 shrink-0 font-medium text-slate-700">Make and model</label>
             <p-select formControlName="makeModel" [options]="makeModelSelectItemArray" inputId="makeModel"
-                class="w-48 min-h-[1.8rem]" class="w-48 min-h-[1.8rem]"
-                panelStyleClass="max-w-48! [&_.p-select-option]:whitespace-normal!" />
+                class="w-full" />
         </div>
         <div class="col-span-6 flex items-center gap-1">
             <label for="registration" class="w-30 shrink-0 font-medium text-slate-700">Registration</label>
             <p-select formControlName="registration" [options]="registrationSelectItemArray" inputId="registration"
-                class="w-48 min-h-[1.8rem]" class="w-48 min-h-[1.8rem]"
-                panelStyleClass="max-w-48! [&_.p-select-option]:whitespace-normal!" />
+                class="w-full" />
         </div>
 
         <!-- line 3 -->
         <div class="col-span-6 flex items-center gap-1">
             <label for="pic" class="w-30 shrink-0 font-medium text-slate-700">Pilot-in-command</label>
-            <p-select formControlName="pic" [options]="pilotSelectItemArray" inputId="pic" class="w-48 min-h-[1.8rem]"
-                class="w-48 min-h-[1.8rem]" panelStyleClass="max-w-48! [&_.p-select-option]:whitespace-normal!" />
+            <!-- <p-select formControlName="pic" [options]="pilotSelectItemArray" inputId="pic" class="w-48 min-h-[1.8rem]"
+                panelStyleClass="max-w-48! [&_.p-select-option]:whitespace-normal!" /> -->
+            <p-select formControlName="pic" [options]="pilotSelectItemArray" inputId="pic" class="w-full" />
         </div>
         <div class="col-span-6 flex items-center gap-1">
             <label for="coPilot" class="w-30 shrink-0 font-medium text-slate-700">Co-pilot</label>
-            <p-select formControlName="coPilot" [options]="pilotSelectItemArray" inputId="coPilot"
-                class="w-48 min-h-[1.8rem]" panelStyleClass="max-w-48! [&_.p-select-option]:whitespace-normal!" />
+            <p-select formControlName="coPilot" [options]="pilotSelectItemArray" inputId="coPilot" class="w-full" />
         </div>
 
         <!-- line 4 -->
         <div class="col-span-6 flex items-center gap-1">
             <label for="routeFrom" class="w-30 shrink-0 font-medium text-slate-700">From</label>
-            <p-autoComplete formControlName="fromAirport" id="fromAirport" [suggestions]="filteredAirportArray"
-                (completeMethod)="searchAirport($event)" [field]="'identifier'" [forceSelection]="true"
+            <p-autoComplete formControlName="fromAirport" inputId="fromAirport" [suggestions]="filteredAirportArray"
+                (completeMethod)="searchAirport($event)" optionLabel="identifier" [forceSelection]="true"
                 [readonly]="crudMode == 'Delete'" class="flex-1 min-w-0 max-w-40!" panelStyleClass="max-w-40!">
-                <ng-template let-airport pTemplate="item">
+                <ng-template #item let-airport>
                     <div class="truncate" [title]="airport.identifier + ' - ' + airport.name">
                         {{airport.identifier}} - {{airport.name}}
                     </div>
@@ -48,10 +46,10 @@
         </div>
         <div class="col-span-6 flex items-center gap-1">
             <label for="routeTo" class="w-30 shrink-0 font-medium text-slate-700">To</label>
-            <p-autoComplete formControlName="toAirport" id="toAirport" [suggestions]="filteredAirportArray"
-                (completeMethod)="searchAirport($event)" [field]="'identifier'" [forceSelection]="true"
+            <p-autoComplete formControlName="toAirport" inputId="toAirport" [suggestions]="filteredAirportArray"
+                (completeMethod)="searchAirport($event)" optionLabel="identifier" [forceSelection]="true"
                 [readonly]="crudMode == 'Delete'" class="flex-1 min-w-0 max-w-40!" panelStyleClass="max-w-40!">
-                <ng-template let-airport pTemplate="item">
+                <ng-template #item let-airport>
                     <div class="truncate" [title]="airport.identifier + ' - ' + airport.name">
                         {{airport.identifier}} - {{airport.name}}
                     </div>
@@ -63,7 +61,7 @@
         <div class="col-span-12 flex items-start gap-1">
             <label for="remarks" class="w-30 shrink-0 pt-2 font-medium text-slate-700">Remarks</label>
             <textarea pTextarea formControlName="remarks" [rows]="3" [maxLength]="128" [autoResize]="true" id="remarks"
-                class="flex-1 min-w-0 border border-slate-300 p-2 focus:ring-2 focus:ring-blue-500 focus:outline-none"></textarea>
+                class="w-full"></textarea>
         </div>
 
         <!-- line 6 -->
