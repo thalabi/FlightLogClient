@@ -27,10 +27,11 @@ import { DialogModule } from 'primeng/dialog';
 import { BackendStacktraceDisplayComponent } from '../../backend-stacktrace-display/backend-stacktrace-display.component';
 import { InputSwitchModule } from 'primeng/inputswitch';
 import { DatePickerModule } from 'primeng/datepicker';
+import { InputTextModule } from 'primeng/inputtext';
 
 @Component({
     selector: 'app-aircraft-component',
-    imports: [CommonModule, FormsModule, ReactiveFormsModule, MessagesModule, TableModule, TooltipModule, AutoCompleteModule, DatePickerModule, ButtonModule, DialogModule, InputSwitchModule, OverlayPanelModule, BackendStacktraceDisplayComponent],
+    imports: [CommonModule, FormsModule, ReactiveFormsModule, MessagesModule, TableModule, TooltipModule, AutoCompleteModule, DatePickerModule, ButtonModule, DialogModule, InputSwitchModule, OverlayPanelModule, BackendStacktraceDisplayComponent, InputTextModule],
     templateUrl: './aircraft-component.component.html',
     styleUrls: ['./aircraft-component.component.css'],
     providers: [AircraftComponentService]
@@ -105,9 +106,9 @@ export class AircraftComponentComponent implements OnInit {
             part: new FormControl('', Validators.required),
             workPerformed: new FormControl('', Validators.required),
             datePerformed: new FormControl('', Validators.required),
-            hoursPerformed: new FormControl('', Validators.required),
+            hoursPerformed: new FormControl('', [Validators.required, Validators.pattern(/^\d{0,4}(\.\d{0,1}){0,1}$/)]),
             dateDue: new FormControl(),
-            hoursDue: new FormControl(),
+            hoursDue: new FormControl('', Validators.pattern(/^\d{0,4}(\.\d{0,1}){0,1}$/)),
             //createHistoryRecord: new FormControl(),
             deleteHistoryRecords: new FormControl(false)
         });

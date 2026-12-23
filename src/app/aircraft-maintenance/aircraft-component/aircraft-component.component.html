@@ -1,14 +1,17 @@
 <p-table [value]="componentRowArray" [dataKey]="'_links.self.href'" [lazy]="true" [rows]="ROWS_PER_PAGE"
-    [paginator]="true" [totalRecords]="page.totalElements" [rowsPerPageOptions]="[5,10,20]"
+    [paginator]="true" [totalRecords]="page.totalElements" [rowsPerPageOptions]="[5,10,15,20]"
     (onLazyLoad)="onLazyLoad($event)" [selectionMode]="'single'" [(selection)]="selectedComponentRow"
     (onRowSelect)="onRowSelect($event)" (onRowUnselect)="onRowUnselect($event)" [responsive]="true"
-    [first]="firstRowOfTable" [loading]="loadingStatus" size="small" #dt>
+    [first]="firstRowOfTable" [loading]="loadingStatus" [showGridlines]="true" styleClass="bordered-paginator"
+    size="small" #dt>
 
-    <ng-template pTemplate="caption">
-        Component
+    <ng-template #caption>
+        <div class="flex items-center justify-between -mx-2 -my-1.5 bg-neutral-100 px-4 py-3">
+            <span class="font-bold">Component</span>
+        </div>
     </ng-template>
 
-    <ng-template pTemplate="colgroup">
+    <ng-template #colgroup>
         <colgroup>
             <col style="width: 1.8rem">
             <col style="width: 8rem">
@@ -93,45 +96,46 @@
             <td>{{ componentHistory.hoursDue }}</td>
         </tr>
     </ng-template>
+
     <ng-template #summary>
-        <div class="grid">
-            <div class="col-5">
-                <span *ngIf="hasWritePermission">
-                    <button type="button" pButton icon="pi pi-plus" style="float:left"
-                        (click)="showDialog(crudEnum.ADD)" label="Add"></button>
-                    <button type="button" pButton icon="pi pi-pencil" style="float:left; margin-left:0.5rem;"
-                        (click)="showDialog(crudEnum.UPDATE)" label="Modify"
-                        [disabled]="modifyAndDeleteButtonsDisable"></button>
-                    <button type="button" pButton icon="pi pi-minus" style="float:left; margin-left:0.5rem;"
-                        (click)="showDialog(crudEnum.DELETE)" label="Delete"
-                        [disabled]="modifyAndDeleteButtonsDisable"></button>
+        <div
+            class="flex flex-col border border-gray-300 divide-y divide-gray-300 md:flex-row md:items-stretch md:divide-x md:divide-y-0">
+            <div class="flex items-center gap-2 p-3 md:flex-1">
+                <span *ngIf="hasWritePermission" class="flex flex-wrap gap-2">
+                    <button type="button" pButton icon="pi pi-plus" (click)="showDialog(crudEnum.ADD)"
+                        label="Add"></button>
+                    <button type="button" pButton icon="pi pi-pencil" (click)="showDialog(crudEnum.UPDATE)"
+                        label="Modify" [disabled]="modifyAndDeleteButtonsDisable"></button>
+                    <button type="button" pButton icon="pi pi-minus" (click)="showDialog(crudEnum.DELETE)"
+                        label="Delete" [disabled]="modifyAndDeleteButtonsDisable"></button>
                 </span>
             </div>
-            <div class="col-7">
-                <div style="float:right;">
-                    <span style="margin-right: 1rem;">Rows: {{page.totalElements}}</span>
-                    <span style="margin-right: 1rem;">Pages: {{page.totalPages}}</span>
-                    <span style="margin-right: 0.5rem;">Page: <input type="text" id="pageNumber"
-                            [(ngModel)]="pageNumber" maxlength="4" size="3" /></span>
+
+            <div class="flex items-center justify-end gap-4 p-3">
+                <div class="flex flex-wrap items-center gap-4">
+                    <span>Rows: {{page.totalElements}}</span>
+                    <span>Pages: {{page.totalPages}}</span>
+                    <span class="flex items-center gap-2">
+                        Page:
+                        <input type="text" id="pageNumber" [(ngModel)]="pageNumber" maxlength="4" size="3"
+                            class="border border-gray-300 rounded px-1.5 py-0.5 text-center focus:outline-none focus:ring-1 focus:ring-blue-500" />
+                    </span>
                     <button pButton type="button" label="Go" (click)="onGoToPage()"></button>
                 </div>
             </div>
         </div>
     </ng-template>
-</p-table>
-<p-dialog [visible]="displayDialog" [modal]="true" [closable]="false" [resizable]="true" [draggable]="true"
-    [style]="{ width: '50rem', minWidth: '32rem', minHeight: '24rem', maxWidth: '95vw' }" contentStyleClass="h-full"
-    styleClass="[--p-dialog-header-padding:0.5rem_1.25rem]">
 
-    <ng-template #header>
-        <span class="font-bold text-lg">Component - {{ crudMode }}</span>
-    </ng-template>
+</p-table>
+
+<p-dialog [(visible)]="displayDialog" [modal]="true" [maximizable]="true" header="Component - {{ crudMode }}"
+    [style]="{ width: '64rem' }" styleClass="w-256 max-[1100px]:w-[95vw] [&_.p-dialog-header]:pb-1!">
 
     <form [formGroup]="componentForm" (ngSubmit)="onSubmit()" novalidate class="flex h-full flex-col">
         <p-messages />
         <app-backend-stacktrace-display />
 
-        <div class="grid grid-cols-12 items-center gap-x-4 gap-y-3">
+        <div class="grid grid-cols-12 items-start gap-x-4 gap-y-3">
 
             <!-- Table of the component and its history rows (Modify only) -->
             @if (crudMode === crudEnum.UPDATE && componentAndHistoryTableVisible) {
@@ -142,7 +146,7 @@
                     (onRowSelect)="onComponentAndHistoryRowSelect($event)"
                     (onRowUnselect)="onComponentAndHistoryRowUnselect($event)" [scrollable]="true" scrollHeight="10rem"
                     size="small" styleClass="border border-gray-300 dark:border-gray-300 rounded-md overflow-hidden"
-                    [tableStyle]="{ 'min-width': '60rem' }">
+                    tableStyleClass="min-w-240">
                     <ng-template #colgroup>
                         <colgroup>
                             <col class="w-40" />
@@ -186,24 +190,22 @@
             }
 
             <!-- Name -->
-            <label for="name" class="col-span-4">Name</label>
+            <label for="name" class="col-span-4 pt-2">Name</label>
             <div class="col-span-8">
-                <input pInputText id="name" formControlName="name"
-                    class="w-full border border-slate-300 rounded-md px-3 py-1.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+                <input pInputText id="name" formControlName="name" />
                 @if (componentForm.controls['name'].invalid && componentForm.controls['name'].touched) {
                 <div class="mt-1 text-red-500">Field is required</div>
                 }
             </div>
 
             <!-- Description -->
-            <label for="description" class="col-span-4">Description</label>
+            <label for="description" class="col-span-4 pt-2">Description</label>
             <div class="col-span-8">
-                <input pInputText id="description" formControlName="description"
-                    class="w-full border border-slate-300 rounded-md px-3 py-1.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+                <input pInputText id="description" formControlName="description" />
             </div>
 
             <!-- Part -->
-            <label for="part" class="col-span-4">Part</label>
+            <label for="part" class="col-span-4 pt-2">Part</label>
             <div class="col-span-8">
                 <p-autoComplete inputId="part" formControlName="part" [suggestions]="filteredParts"
                     (completeMethod)="filterParts($event)" optionLabel="name" [forceSelection]="true" [minLength]="1"
@@ -213,10 +215,9 @@
             </div>
 
             <!-- Work performed -->
-            <label for="workPerformed" class="col-span-4">Work Prfrmd</label>
+            <label for="workPerformed" class="col-span-4 pt-2">Work Prfrmd</label>
             <div class="col-span-8">
-                <input pInputText id="workPerformed" formControlName="workPerformed"
-                    class="w-full border border-slate-300 rounded-md px-3 py-1.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+                <input pInputText id="workPerformed" formControlName="workPerformed" />
                 @if (componentForm.controls['workPerformed'].invalid && componentForm.controls['workPerformed'].touched)
                 {
                 <div class="mt-1 text-red-500">Field is required</div>
@@ -224,7 +225,7 @@
             </div>
 
             <!-- Date performed -->
-            <label for="datePerformed" class="col-span-4">Dt Prfrmd</label>
+            <label for="datePerformed" class="col-span-4 pt-2">Dt Prfrmd</label>
             <div class="col-span-8">
                 <p-datepicker inputId="datePerformed" formControlName="datePerformed" dateFormat="yy-mm-dd"
                     [showIcon]="true" [readonlyInput]="true" [showOnFocus]="false" [showButtonBar]="true"
@@ -232,11 +233,9 @@
             </div>
 
             <!-- Hours performed -->
-            <label for="hoursPerformed" class="col-span-4">Hrs Prfrmd</label>
+            <label for="hoursPerformed" class="col-span-4 pt-2">Hrs Prfrmd</label>
             <div class="col-span-8">
-                <input pInputText id="hoursPerformed" formControlName="hoursPerformed"
-                    regexValidator="^\d{0,4}(\.\d{0,1}){0,1}$"
-                    class="w-full border border-slate-300 rounded-md px-3 py-1.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+                <input pInputText id="hoursPerformed" formControlName="hoursPerformed" />
                 @if (
                 !componentForm.controls['hoursPerformed'].valid &&
                 !componentForm.controls['hoursPerformed'].pristine &&
@@ -247,7 +246,7 @@
             </div>
 
             <!-- Date due -->
-            <label for="dateDue" class="col-span-4">Dt Due</label>
+            <label for="dateDue" class="col-span-4 pt-2">Dt Due</label>
             <div class="col-span-8">
                 <p-datepicker inputId="dateDue" formControlName="dateDue" dateFormat="yy-mm-dd" [showIcon]="true"
                     [readonlyInput]="true" [showOnFocus]="false" [showButtonBar]="true" appendTo="body"
@@ -255,10 +254,9 @@
             </div>
 
             <!-- Hours due -->
-            <label for="hoursDue" class="col-span-4">Hrs Due</label>
+            <label for="hoursDue" class="col-span-4 pt-2">Hrs Due</label>
             <div class="col-span-8">
-                <input pInputText id="hoursDue" formControlName="hoursDue" regexValidator="^\d{0,4}(\.\d{0,1}){0,1}$"
-                    class="w-full border border-slate-300 rounded-md px-3 py-1.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+                <input pInputText id="hoursDue" formControlName="hoursDue" />
                 @if (
                 !componentForm.controls['hoursDue'].valid &&
                 !componentForm.controls['hoursDue'].pristine &&
@@ -270,7 +268,7 @@
 
             <!-- Delete history toggle -->
             @if (crudMode === crudEnum.DELETE) {
-            <label for="deleteHistoryRecords" class="col-span-4">Delete history</label>
+            <label for="deleteHistoryRecords" class="col-span-4 pt-2">Delete history</label>
             <div class="col-span-8">
                 <p-toggleswitch inputId="deleteHistoryRecords" formControlName="deleteHistoryRecords" />
             </div>
