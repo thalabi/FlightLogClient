@@ -33,10 +33,11 @@
 
         <!-- line 4 -->
         <div class="col-span-6 flex items-center gap-1">
-            <label for="routeFrom" class="w-30 shrink-0 font-medium text-slate-700">From</label>
-            <p-autoComplete formControlName="fromAirport" inputId="fromAirport" [suggestions]="filteredAirportArray"
-                (completeMethod)="searchAirport($event)" optionLabel="identifier" [forceSelection]="true"
-                [readonly]="crudMode == 'Delete'" class="flex-1 min-w-0 max-w-40!" panelStyleClass="max-w-40!">
+            <label for="fromAirport" class="w-30 shrink-0 font-medium text-slate-700">From</label>
+            <p-autoComplete #from formControlName="fromAirport" inputId="fromAirport"
+                [suggestions]="filteredAirportArray" (completeMethod)="searchAirport($event)" optionLabel="identifier"
+                [forceSelection]="true" [readonly]="crudMode == 'Delete'" class="flex-1 min-w-0" styleClass="w-full"
+                inputStyleClass="w-full" [panelStyle]="{ width: from.el.nativeElement.offsetWidth + 'px' }">
                 <ng-template #item let-airport>
                     <div class="truncate" [title]="airport.identifier + ' - ' + airport.name">
                         {{airport.identifier}} - {{airport.name}}
@@ -45,10 +46,11 @@
             </p-autoComplete>
         </div>
         <div class="col-span-6 flex items-center gap-1">
-            <label for="routeTo" class="w-30 shrink-0 font-medium text-slate-700">To</label>
-            <p-autoComplete formControlName="toAirport" inputId="toAirport" [suggestions]="filteredAirportArray"
+            <label for="toAirport" class="w-30 shrink-0 font-medium text-slate-700">To</label>
+            <p-autoComplete #to formControlName="toAirport" inputId="toAirport" [suggestions]="filteredAirportArray"
                 (completeMethod)="searchAirport($event)" optionLabel="identifier" [forceSelection]="true"
-                [readonly]="crudMode == 'Delete'" class="flex-1 min-w-0 max-w-40!" panelStyleClass="max-w-40!">
+                [readonly]="crudMode == 'Delete'" class="flex-1 min-w-0" styleClass="w-full" inputStyleClass="w-full"
+                [panelStyle]="{ width: to.el.nativeElement.offsetWidth + 'px' }">
                 <ng-template #item let-airport>
                     <div class="truncate" [title]="airport.identifier + ' - ' + airport.name">
                         {{airport.identifier}} - {{airport.name}}
