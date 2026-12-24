@@ -9,7 +9,7 @@ export class CrudComponentConfig {
     private static includeInBothComponents: Array<FieldAffinityEnum> = [FieldAffinityEnum.DATA_TABLE, FieldAffinityEnum.TEMPLATE_FORM];
 
     private static airport: FormAttributes = {
-        formTitle: 'Airport',
+        formTitle: 'Airport Maintenance',
         tableName: 'airport',
         defaultSortColumn: ['name'],
         fields: [
@@ -27,7 +27,7 @@ export class CrudComponentConfig {
     };
 
     private static makeModel: FormAttributes = {
-        formTitle: 'Make & Model',
+        formTitle: 'Make & Model Maintenance',
         tableName: 'make_model',
         defaultSortColumn: ['makeModel'],
         fields: [
@@ -39,7 +39,7 @@ export class CrudComponentConfig {
     };
 
     private static pilot: FormAttributes = {
-        formTitle: 'Pilot/Passenger',
+        formTitle: 'Pilot/Passenger Maintenance',
         tableName: 'pilot',
         defaultSortColumn: ['pilot'],
         fields: [
@@ -51,7 +51,7 @@ export class CrudComponentConfig {
     };
 
     private static registration: FormAttributes = {
-        formTitle: 'Registration',
+        formTitle: 'Registration Maintenance',
         tableName: 'registration',
         defaultSortColumn: ['registration'],
         fields: [
@@ -63,7 +63,7 @@ export class CrudComponentConfig {
     };
 
     private static significantEvent: FormAttributes = {
-        formTitle: 'Significant Event',
+        formTitle: 'Significant Event Maintenance',
         tableName: 'significant_event',
         defaultSortColumn: ['eventDate'],
         fields: [
@@ -76,7 +76,7 @@ export class CrudComponentConfig {
     };
 
     private static part: FormAttributes = {
-        formTitle: 'Part',
+        formTitle: 'Part Maintenance',
         tableName: 'part',
         defaultSortColumn: ['name'],
         fields: [

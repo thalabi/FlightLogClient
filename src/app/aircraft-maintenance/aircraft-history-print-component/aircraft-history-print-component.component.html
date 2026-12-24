@@ -1,7 +1,11 @@
+<div class="bg-neutral-100 px-4 py-3">
+    <span class="font-bold">Print Component History</span>
+</div>
+
 <div>
 
     <p-tabView (onChange)="onTabChange($event)">
-        <p-tabPanel header="Date Performed" [selected]="true">
+        <p-tabPanel header="By Date Performed" [selected]="true">
             <p-fieldset legend="All Components">
                 <button pButton type="button" class="print-button" (click)="onDownloadAllPdf()"
                     label="Print all ordered by date performed"></button>
@@ -40,7 +44,7 @@
             </p-fieldset>
         </p-tabPanel>
 
-        <p-tabPanel header="Component">
+        <p-tabPanel header="By Component">
             <p-fieldset legend="All Components">
                 <button pButton type="button" class="print-button" (click)="onDownloadByComponentNamePdf()"
                     label="Print all ordered by component"></button>
@@ -70,7 +74,7 @@
                     label="Print selected component(s) ordered by component"></button>
             </p-fieldset>
         </p-tabPanel>
-        <p-tabPanel header="Date Due">
+        <p-tabPanel header="By Date Due">
             <p-fieldset legend="All Components">
                 <button pButton type="button" class="print-button" (click)="onDownloadByDateDuePdf()"
                     label="Print all ordered by due date"></button>
@@ -80,7 +84,7 @@
                     label="Print ordered by due date"></button>
             </p-fieldset>
         </p-tabPanel>
-        <p-tabPanel header="Hours Due">
+        <p-tabPanel header="By Hours Due">
             <p-fieldset legend="All Components">
                 <button pButton type="button" class="print-button" (click)="onDownloadByHoursDuePdf()"
                     label="Print all ordered by hours due"></button>
