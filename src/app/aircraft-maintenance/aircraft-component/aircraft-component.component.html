@@ -40,23 +40,23 @@
                 <p-columnFilter type="text" field="part.name" display="menu" [showOperator]="false"
                     [showAddButton]="false" [hideOnClear]="true"></p-columnFilter>
             </th>
-            <th>Work Prfrmd
+            <th>Work prfrmd
                 <p-columnFilter type="text" field="workPerformed" display="menu" [showOperator]="false"
                     [showAddButton]="false" [hideOnClear]="true"></p-columnFilter>
             </th>
-            <th>Dt Prfrmd
+            <th>Dt prfrmd
                 <p-columnFilter type="date" field="datePerformed" display="menu" [showOperator]="false"
                     [showAddButton]="false" [hideOnClear]="true"></p-columnFilter>
             </th>
-            <th>Hrs Prfrmd
+            <th>Hrs prfrmd
                 <p-columnFilter type="numeric" field="hrsPerformed" [minFractionDigits]="1" [maxFractionDigits]="1"
                     display="menu" [showOperator]="false" [showAddButton]="false" [hideOnClear]="true"></p-columnFilter>
             </th>
-            <th>Dt Due
+            <th>Dt due
                 <p-columnFilter type="date" field="dateDue" display="menu" [showOperator]="false"
                     [showAddButton]="false" [hideOnClear]="true"></p-columnFilter>
             </th>
-            <th>Hrs Due
+            <th>Hrs due
                 <p-columnFilter type="numeric" field="hrsDue" [minFractionDigits]="1" [maxFractionDigits]="1"
                     display="menu" [showOperator]="false" [showAddButton]="false" [hideOnClear]="true"></p-columnFilter>
             </th>
@@ -164,12 +164,12 @@
                             <th>Name</th>
                             <th>Description</th>
                             <th>Part</th>
-                            <th>Work Prfrmd</th>
-                            <th>Dt Prfrmd</th>
+                            <th>Work prfrmd</th>
+                            <th>Dt prfrmd</th>
                             <th pTooltip="Hours Performed" tooltipPosition="top" class="underline decoration-dotted">Hrs
                                 P</th>
-                            <th>Dt Due</th>
-                            <th pTooltip="Hours Due" tooltipPosition="top" class="underline decoration-dotted">Hrs D
+                            <th>Dt due</th>
+                            <th pTooltip="Hours Due" tooltipPosition="top" class="underline decoration-dotted">Hrs d
                             </th>
                         </tr>
                     </ng-template>
@@ -215,7 +215,7 @@
             </div>
 
             <!-- Work performed -->
-            <label for="workPerformed" class="col-span-4 pt-2">Work Prfrmd</label>
+            <label for="workPerformed" class="col-span-4 pt-2">Work prfrmd</label>
             <div class="col-span-8">
                 <input pInputText id="workPerformed" formControlName="workPerformed" />
                 @if (componentForm.controls['workPerformed'].invalid && componentForm.controls['workPerformed'].touched)
@@ -225,7 +225,7 @@
             </div>
 
             <!-- Date performed -->
-            <label for="datePerformed" class="col-span-4 pt-2">Dt Prfrmd</label>
+            <label for="datePerformed" class="col-span-4 pt-2">Dt prfrmd</label>
             <div class="col-span-8">
                 <p-datepicker inputId="datePerformed" formControlName="datePerformed" dateFormat="yy-mm-dd"
                     [showIcon]="true" [readonlyInput]="true" [showOnFocus]="false" [showButtonBar]="true"
@@ -233,7 +233,7 @@
             </div>
 
             <!-- Hours performed -->
-            <label for="hoursPerformed" class="col-span-4 pt-2">Hrs Prfrmd</label>
+            <label for="hoursPerformed" class="col-span-4 pt-2">Hrs prfrmd</label>
             <div class="col-span-8">
                 <input pInputText id="hoursPerformed" formControlName="hoursPerformed" />
                 @if (
@@ -246,7 +246,7 @@
             </div>
 
             <!-- Date due -->
-            <label for="dateDue" class="col-span-4 pt-2">Dt Due</label>
+            <label for="dateDue" class="col-span-4 pt-2">Dt due</label>
             <div class="col-span-8">
                 <p-datepicker inputId="dateDue" formControlName="dateDue" dateFormat="yy-mm-dd" [showIcon]="true"
                     [readonlyInput]="true" [showOnFocus]="false" [showButtonBar]="true" appendTo="body"
@@ -254,7 +254,7 @@
             </div>
 
             <!-- Hours due -->
-            <label for="hoursDue" class="col-span-4 pt-2">Hrs Due</label>
+            <label for="hoursDue" class="col-span-4 pt-2">Hrs due</label>
             <div class="col-span-8">
                 <input pInputText id="hoursDue" formControlName="hoursDue" />
                 @if (

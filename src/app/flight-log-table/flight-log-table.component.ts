@@ -148,10 +148,10 @@ export class FlightLogTableComponent implements OnInit {
         this.page = {} as HalResponsePage;
         this.cols = [
             { field: 'flightDate', header: 'Date', style: { 'width': '10em', 'white-space': 'nowrap' }, filterable: true, type: 'date' },
-            { field: 'makeModel', header: 'Mk Mdl', style: { 'width': '6em', 'white-space': 'nowrap' }, filterable: true, type: 'text' },
+            { field: 'makeModel', header: 'Mk mdl', style: { 'width': '6em', 'white-space': 'nowrap' }, filterable: true, type: 'text' },
             { field: 'registration', header: 'Reg', style: { 'width': '4em', 'white-space': 'nowrap' }, filterable: true, type: 'text' },
             { field: 'pic', header: 'PIC', style: { 'width': '8em', 'white-space': 'nowrap', 'overflow': 'hidden', 'text-overflow': 'ellipsis' }, filterable: true, type: 'text' },
-            { field: 'coPilot', header: 'Co Pilot', style: { 'width': '8em', 'white-space': 'nowrap', 'overflow': 'hidden', 'text-overflow': 'ellipsis' }, filterable: true, type: 'text' },
+            { field: 'coPilot', header: 'Co pilot', style: { 'width': '8em', 'white-space': 'nowrap', 'overflow': 'hidden', 'text-overflow': 'ellipsis' }, filterable: true, type: 'text' },
             { field: 'routeFrom', header: 'From', style: { 'width': '4em', 'white-space': 'nowrap' }, filterable: true, type: 'text' },
             { field: 'routeTo', header: 'To', style: { 'width': '4em', 'white-space': 'nowrap' }, filterable: true, type: 'text' },
             // {field: 'remarks', header: 'Remarks', style: {'width': '30em', 'white-space': 'nowrap', 'overflow': 'hidden', 'text-overflow': 'ellipsis'}},
@@ -167,10 +167,10 @@ export class FlightLogTableComponent implements OnInit {
             { field: 'tosLdgsNight', header: 'L N', tooltipText: 'Total Landings Night', style: { 'width': '3em' }, filterable: true, type: 'numeric' },
         ];
         this.colsPart2 = [
-            { field: 'instrumentSimulated', header: 'Inst Sim', style: { 'width': '3em' }, filterable: true, type: 'numeric', fractionDigits: 1 },
-            { field: 'instrumentFlightSim', header: 'Inst Flt Sim', style: { 'width': '3em' }, filterable: true, type: 'numeric', fractionDigits: 1 },
+            { field: 'instrumentSimulated', header: 'Inst sim', style: { 'width': '3em' }, filterable: true, type: 'numeric', fractionDigits: 1 },
+            { field: 'instrumentFlightSim', header: 'Inst flt sim', style: { 'width': '3em' }, filterable: true, type: 'numeric', fractionDigits: 1 },
             { field: 'instrumentImc', header: 'Inst IMC', style: { 'width': '3em' }, filterable: true, type: 'numeric', fractionDigits: 1 },
-            { field: 'instrumentNoIfrAppr', header: '# IFR Apr', style: { 'width': '3em' }, filterable: true, type: 'numeric' },
+            { field: 'instrumentNoIfrAppr', header: '# IFR apr', style: { 'width': '3em' }, filterable: true, type: 'numeric' },
         ];
         this.columnOptions = [];
         for (let i = 0; i < this.cols.length; i++) {

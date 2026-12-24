@@ -2,15 +2,15 @@
     <span class="font-bold">Email Upcoming Due Components</span>
 </div>
 
+<div class="text-sm italic px-4 py-7">
+    Send a list of components due on or before the selected date or airtime hours.
+</div>
+
 <form (ngSubmit)="onEmailUpcomingDueComponents()" #emailUpcomingDueComponentsForm="ngForm"
-    class="w-full max-w-2xl space-y-5">
+    class="w-full max-w-2xl space-y-5 px-4 ">
 
     <!-- Title -->
-    <div>
-        <p class="mt-1 text-surface-500">
-            Send a list of components due on or before the selected date or airtime hours.
-        </p>
-    </div>
+    <!-- <div class="px-4 py-3"> -->
 
     <!-- Current airtime -->
     <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
@@ -101,4 +101,5 @@
         <p-button type="button" label="Reset" severity="secondary" [outlined]="true"
             (onClick)="emailUpcomingDueComponentsForm.resetForm()" />
     </div>
+    <!-- </div> -->
 </form>
