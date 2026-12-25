@@ -280,38 +280,43 @@
             @if (!componentHistoryCrudMode) {
             @if (crudMode === crudEnum.UPDATE) {
             <div class="flex gap-2">
-                <p-button type="button" label="Add" icon="pi pi-plus"
-                    (onClick)="setComponentHistoryCrudMode(crudEnum.ADD)" />
-                <p-button type="button" label="Modify" icon="pi pi-pencil"
+                <button pButton type="button" label="Add" icon="pi pi-plus"
+                    (onClick)="setComponentHistoryCrudMode(crudEnum.ADD)"></button>
+                <button pButton type="button" label="Modify" icon="pi pi-pencil"
                     (onClick)="setComponentHistoryCrudMode(crudEnum.UPDATE)"
-                    [disabled]="componentAndHistoryArray.length === 0" />
-                <p-button type="button" label="Delete" icon="pi pi-minus"
+                    [disabled]="componentAndHistoryArray.length === 0"></button>
+                <button pButton type="button" label="Delete" icon="pi pi-minus"
                     (onClick)="setComponentHistoryCrudMode(crudEnum.DELETE)"
-                    [disabled]="componentAndHistoryArray.length === 0" />
+                    [disabled]="componentAndHistoryArray.length === 0"></button>
             </div>
             }
             <div class="flex gap-2">
-                <p-button type="submit" label="Submit" icon="pi pi-check"
+                <button pButton type="submit" label="Submit" icon="pi pi-check" class="w-full"
                     [disabled]="(crudMode === crudEnum.ADD && componentForm.invalid) ||
-                        (crudMode !== crudEnum.ADD && componentAndHistoryArray && componentAndHistoryArray.length === 0)" />
-                <p-button type="reset" label="Cancel" (onClick)="onCancelAndCloseDialog()" />
+                            (crudMode !== crudEnum.ADD && componentAndHistoryArray && componentAndHistoryArray.length === 0)"></button>
+                <button pButton type="reset" label="Cancel" (click)="onCancelAndCloseDialog()"
+                    class="w-full p-button-secondary"></button>
             </div>
             } @else {
             <div class="flex gap-2">
                 @switch (componentHistoryCrudMode) {
                 @case (crudEnum.ADD) {
-                <p-button type="submit" label="Add" icon="pi pi-plus" [disabled]="componentForm.invalid" />
+                <button pButton type="submit" label="Add" icon="pi pi-plus" [disabled]="componentForm.invalid"></button>
                 }
                 @case (crudEnum.UPDATE) {
-                <p-button type="submit" label="Modify" icon="pi pi-pencil" [disabled]="componentForm.invalid" />
+                <button pButton type="submit" label="Modify" icon="pi pi-pencil"
+                    [disabled]="componentForm.invalid"></button>
                 }
                 @case (crudEnum.DELETE) {
-                <p-button type="submit" label="Delete" icon="pi pi-minus" />
+                <button pButton type="submit" label="Delete" icon="pi pi-minus"></button>
                 }
                 }
-                <p-button type="reset" label="Cancel" (onClick)="onCancelComponentUpdateCrud()" />
+
+                <button pButton type="reset" label="Cancel" (click)="onCancelComponentUpdateCrud()"
+                    class="w-full p-button-secondary"></button>
             </div>
             }
+
         </div>
     </form>
 </p-dialog>
