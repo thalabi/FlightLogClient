@@ -28,10 +28,11 @@ import { BackendStacktraceDisplayComponent } from '../../backend-stacktrace-disp
 import { InputSwitchModule } from 'primeng/inputswitch';
 import { DatePickerModule } from 'primeng/datepicker';
 import { InputTextModule } from 'primeng/inputtext';
+import { DividerModule } from 'primeng/divider';
 
 @Component({
     selector: 'app-aircraft-component',
-    imports: [CommonModule, FormsModule, ReactiveFormsModule, MessagesModule, TableModule, TooltipModule, AutoCompleteModule, DatePickerModule, ButtonModule, DialogModule, InputSwitchModule, OverlayPanelModule, BackendStacktraceDisplayComponent, InputTextModule],
+    imports: [CommonModule, FormsModule, ReactiveFormsModule, MessagesModule, TableModule, TooltipModule, AutoCompleteModule, DatePickerModule, ButtonModule, DialogModule, InputSwitchModule, OverlayPanelModule, BackendStacktraceDisplayComponent, InputTextModule, DividerModule],
     templateUrl: './aircraft-component.component.html',
     styleUrls: ['./aircraft-component.component.css'],
     providers: [AircraftComponentService]
@@ -78,6 +79,7 @@ export class AircraftComponentComponent implements OnInit {
     readonly tempAircraftComponentHistorySelfHrefPrefix: string = 'tempSelfHref';
 
     // expandedRows: { [key: string]: boolean } = {};
+    updateMade: boolean = false; // used to determine if update was made to componentAndHistoryArray
 
     constructor(private genericEntityService: GenericEntityService, private aircraftComponentService: AircraftComponentService, private messageService: MyMessageService,
         private sessionService: SessionService) { }
@@ -426,6 +428,7 @@ export class AircraftComponentComponent implements OnInit {
                 this.updateDialogComponent(this.selectedComponentRowCopy);
                 //this.componentForm.controls.createHistoryRecord.patchValue(null);
                 this.enableFormControls(false);
+                this.updateMade = false;
                 break;
             case CrudEnum.DELETE:
                 // this.componentForm.controls.name.patchValue(this.selectedComponentRowCopy.name);
@@ -523,6 +526,7 @@ export class AircraftComponentComponent implements OnInit {
                 break;
             case CrudEnum.UPDATE:
                 // Handle Add, Update and Delete history records
+                this.updateMade = true
                 let component: AircraftComponent = {} as AircraftComponent;
                 switch (this.componentHistoryCrudMode) {
                     case CrudEnum.ADD: // Add component history record to history array

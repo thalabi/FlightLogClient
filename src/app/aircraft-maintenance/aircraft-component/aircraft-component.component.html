@@ -276,24 +276,29 @@
         </div>
 
         <!-- Footer buttons -->
-        <div class="mt-4 flex flex-col items-end gap-2">
+        <div class="mt-4 flex flex-col gap-2">
             @if (!componentHistoryCrudMode) {
             @if (crudMode === crudEnum.UPDATE) {
             <div class="flex gap-2">
                 <button pButton type="button" label="Add" icon="pi pi-plus"
-                    (onClick)="setComponentHistoryCrudMode(crudEnum.ADD)"></button>
+                    (click)="setComponentHistoryCrudMode(crudEnum.ADD)"></button>
                 <button pButton type="button" label="Modify" icon="pi pi-pencil"
-                    (onClick)="setComponentHistoryCrudMode(crudEnum.UPDATE)"
+                    (click)="setComponentHistoryCrudMode(crudEnum.UPDATE)"
                     [disabled]="componentAndHistoryArray.length === 0"></button>
                 <button pButton type="button" label="Delete" icon="pi pi-minus"
-                    (onClick)="setComponentHistoryCrudMode(crudEnum.DELETE)"
+                    (click)="setComponentHistoryCrudMode(crudEnum.DELETE)"
                     [disabled]="componentAndHistoryArray.length === 0"></button>
+
+            </div>
+            <div>
+                <p-divider />
             </div>
             }
             <div class="flex gap-2">
+
                 <button pButton type="submit" label="Submit" icon="pi pi-check" class="w-full"
                     [disabled]="(crudMode === crudEnum.ADD && componentForm.invalid) ||
-                            (crudMode !== crudEnum.ADD && componentAndHistoryArray && componentAndHistoryArray.length === 0)"></button>
+                                (crudMode !== crudEnum.ADD && componentAndHistoryArray && componentAndHistoryArray.length === 0) ||(componentHistoryCrudMode !== crudEnum.UPDATE && !this.updateMade)"></button>
                 <button pButton type="reset" label="Cancel" (click)="onCancelAndCloseDialog()"
                     class="w-full p-button-secondary"></button>
             </div>

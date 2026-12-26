@@ -12,10 +12,11 @@ import { DatePickerModule } from 'primeng/datepicker';
 import { InputGroupModule } from 'primeng/inputgroup';
 import { InputGroupAddonModule } from 'primeng/inputgroupaddon';
 import { GlobalMessageService } from '../../service/global-message.service';
+import { InputTextModule } from 'primeng/inputtext';
 
 @Component({
     selector: 'app-email-upcoming-due-components',
-    imports: [FormsModule, MessagesModule, DatePickerModule, InputGroupModule, InputGroupAddonModule, ButtonModule],
+    imports: [FormsModule, MessagesModule, DatePickerModule, InputGroupModule, InputGroupAddonModule, ButtonModule, InputTextModule],
     templateUrl: './email-upcoming-due-components.component.html',
     styleUrls: ['./email-upcoming-due-components.component.css'],
     providers: [AircraftComponentService]

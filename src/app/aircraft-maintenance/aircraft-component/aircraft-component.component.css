@@ -26,3 +26,8 @@
     text-decoration-color: blue;
 }
 
+::ng-deep .bordered-paginator .p-paginator {
+    border: 1px solid var(--color-gray-300);
+    background-color: var(--color-neutral-100);
+}
+
