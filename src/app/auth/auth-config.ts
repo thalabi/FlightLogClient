@@ -1,12 +1,13 @@
 import { AuthConfig } from 'angular-oauth2-oidc';
 import { environment } from '../../environments/environment';
 
+export const welcomeUrl = '/welcome';
 export const authCodeFlowConfig: AuthConfig = {
     // Url of the Identity Provider
     issuer: environment.keycloak.issuer,
 
     // URL of the SPA to redirect the user to after login
-    redirectUri: window.location.origin,
+    redirectUri: window.location.origin + welcomeUrl,
 
     // The SPA's id. The SPA is registerd with this id at the auth-server
     // clientId: 'server.code',
