@@ -196,6 +196,12 @@ export class AircraftComponentService {
         return this.httpClient.get<tsn>(url);
     }
 
+    getUpcomingDueComponentsEmail(): Observable<string> {
+        const url = this.serviceUrl + '/protected/upcomingDueComponentController/getUpcomingDueComponentsEmail';
+        return this.httpClient.get<{ email: string }>(url).pipe(
+            map(response => response.email)
+        );
+    }
     emailUpcomingDueComponents(toDueDate: Date, toHrsDue: number, emailAddress: string): Observable<boolean> {
         const url: string = this.serviceUrl
             + '/protected/upcomingDueComponentController/emailUpcomingDueComponents' + '?' + 'dueDate=' + toDueDate.toISOString() + '&' + 'hrsDue=' + toHrsDue + '&' + 'emailAddress=' + encodeURIComponent(emailAddress);

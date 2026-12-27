@@ -2,38 +2,38 @@
     <div class="grid grid-cols-12 gap-y-1 gap-x-4">
         <!-- line 1 -->
         <div class="col-span-6 flex items-center gap-1">
-            <label for="flightDate" class="w-30 shrink-0 font-medium text-slate-700">Flight date</label>
+            <label for="flightDate" class="w-30 shrink-0 font-medium ">Flight date</label>
             <p-datepicker formControlName="flightDate" inputId="flightDate" dateFormat="yy-mm-dd" [showIcon]="true"
                 [readonlyInput]="true" [showOnFocus]="false" class="flex-1 min-w-0" />
         </div>
 
         <!-- line 2 -->
         <div class="col-start-1 col-span-6 flex items-center gap-1">
-            <label for="makeModel" class="w-30 shrink-0 font-medium text-slate-700">Make and model</label>
+            <label for="makeModel" class="w-30 shrink-0 font-medium ">Make and model</label>
             <p-select formControlName="makeModel" [options]="makeModelSelectItemArray" inputId="makeModel"
                 class="w-full" />
         </div>
         <div class="col-span-6 flex items-center gap-1">
-            <label for="registration" class="w-30 shrink-0 font-medium text-slate-700">Registration</label>
+            <label for="registration" class="w-30 shrink-0 font-medium ">Registration</label>
             <p-select formControlName="registration" [options]="registrationSelectItemArray" inputId="registration"
                 class="w-full" />
         </div>
 
         <!-- line 3 -->
         <div class="col-span-6 flex items-center gap-1">
-            <label for="pic" class="w-30 shrink-0 font-medium text-slate-700">Pilot-in-command</label>
+            <label for="pic" class="w-30 shrink-0 font-medium ">Pilot-in-command</label>
             <!-- <p-select formControlName="pic" [options]="pilotSelectItemArray" inputId="pic" class="w-48 min-h-[1.8rem]"
                 panelStyleClass="max-w-48! [&_.p-select-option]:whitespace-normal!" /> -->
             <p-select formControlName="pic" [options]="pilotSelectItemArray" inputId="pic" class="w-full" />
         </div>
         <div class="col-span-6 flex items-center gap-1">
-            <label for="coPilot" class="w-30 shrink-0 font-medium text-slate-700">Co-pilot</label>
+            <label for="coPilot" class="w-30 shrink-0 font-medium ">Co-pilot</label>
             <p-select formControlName="coPilot" [options]="pilotSelectItemArray" inputId="coPilot" class="w-full" />
         </div>
 
         <!-- line 4 -->
         <div class="col-span-6 flex items-center gap-1">
-            <label for="fromAirport" class="w-30 shrink-0 font-medium text-slate-700">From</label>
+            <label for="fromAirport" class="w-30 shrink-0 font-medium ">From</label>
             <p-autoComplete #from formControlName="fromAirport" inputId="fromAirport"
                 [suggestions]="filteredAirportArray" (completeMethod)="searchAirport($event)" optionLabel="identifier"
                 [forceSelection]="true" [readonly]="crudMode == 'Delete'" class="flex-1 min-w-0" styleClass="w-full"
@@ -46,7 +46,7 @@
             </p-autoComplete>
         </div>
         <div class="col-span-6 flex items-center gap-1">
-            <label for="toAirport" class="w-30 shrink-0 font-medium text-slate-700">To</label>
+            <label for="toAirport" class="w-30 shrink-0 font-medium ">To</label>
             <p-autoComplete #to formControlName="toAirport" inputId="toAirport" [suggestions]="filteredAirportArray"
                 (completeMethod)="searchAirport($event)" optionLabel="identifier" [forceSelection]="true"
                 [readonly]="crudMode == 'Delete'" class="flex-1 min-w-0" styleClass="w-full" inputStyleClass="w-full"
@@ -61,122 +61,122 @@
 
         <!-- line 5 -->
         <div class="col-span-12 flex items-start gap-1">
-            <label for="remarks" class="w-30 shrink-0 pt-2 font-medium text-slate-700">Remarks</label>
+            <label for="remarks" class="w-30 shrink-0 pt-2 font-medium ">Remarks</label>
             <textarea pTextarea formControlName="remarks" [rows]="3" [maxLength]="255" [autoResize]="true" id="remarks"
                 class="w-full"></textarea>
         </div>
 
         <!-- line 6 -->
         <div class="col-span-6 flex items-start gap-1">
-            <label for="dayDual" class="w-30 shrink-0 pt-1.5 font-medium text-slate-700">Day dual</label>
+            <label for="dayDual" class="w-30 shrink-0 pt-1.5 font-medium ">Day dual</label>
             <div class="flex-1 min-w-0">
                 <input pInputText type="text" id="dayDual" formControlName="dayDual" class="w-full" />
                 <div [hidden]="flightLogForm.controls['dayDual'].valid || flightLogForm.controls['dayDual'].pristine"
-                    class="text-red-500 text-xs mt-1">Invalid value</div>
+                    class="text-red-500 mt-1">Invalid value</div>
             </div>
         </div>
         <div class="col-span-6 flex items-start gap-1">
-            <label for="daySolo" class="w-30 shrink-0 pt-1.5 font-medium text-slate-700">Day solo</label>
+            <label for="daySolo" class="w-30 shrink-0 pt-1.5 font-medium ">Day solo</label>
             <div class="flex-1 min-w-0">
                 <input pInputText type="text" id="daySolo" formControlName="daySolo" class="w-full" />
                 <div [hidden]="flightLogForm.controls['daySolo'].valid || flightLogForm.controls['daySolo'].pristine"
-                    class="text-red-500 text-xs mt-1">Invalid value</div>
+                    class="text-red-500 mt-1">Invalid value</div>
             </div>
         </div>
 
         <!-- line 7 -->
         <div class="col-span-6 flex items-start gap-1">
-            <label for="nightDual" class="w-30 shrink-0 pt-1.5 font-medium text-slate-700">Night dual</label>
+            <label for="nightDual" class="w-30 shrink-0 pt-1.5 font-medium ">Night dual</label>
             <div class="flex-1 min-w-0">
                 <input pInputText type="text" id="nightDual" formControlName="nightDual" class="w-full" />
                 <div [hidden]="flightLogForm.controls['nightDual'].valid || flightLogForm.controls['nightDual'].pristine"
-                    class="text-red-500 text-xs mt-1">Invalid value</div>
+                    class="text-red-500 mt-1">Invalid value</div>
             </div>
         </div>
         <div class="col-span-6 flex items-start gap-1">
-            <label for="nightSolo" class="w-30 shrink-0 pt-1.5 font-medium text-slate-700">Night solo</label>
+            <label for="nightSolo" class="w-30 shrink-0 pt-1.5 font-medium ">Night solo</label>
             <div class="flex-1 min-w-0">
                 <input pInputText type="text" id="nightSolo" formControlName="nightSolo" class="w-full" />
                 <div [hidden]="flightLogForm.controls['nightSolo'].valid || flightLogForm.controls['nightSolo'].pristine"
-                    class="text-red-500 text-xs mt-1">Invalid value</div>
+                    class="text-red-500 mt-1">Invalid value</div>
             </div>
         </div>
 
         <!-- line 8 -->
         <div class="col-span-6 flex items-start gap-1">
-            <label for="instrumentImc" class="w-30 shrink-0 pt-1.5 font-medium text-slate-700">Inst IMC</label>
+            <label for="instrumentImc" class="w-30 shrink-0 pt-1.5 font-medium ">Inst IMC</label>
             <div class="flex-1 min-w-0">
                 <input pInputText type="text" id="instrumentImc" formControlName="instrumentImc" class="w-full" />
                 <div [hidden]="flightLogForm.controls['instrumentImc'].valid || flightLogForm.controls['instrumentImc'].pristine"
-                    class="text-red-500 text-xs mt-1">Invalid value</div>
+                    class="text-red-500 mt-1">Invalid value</div>
             </div>
         </div>
         <div class="col-span-6 flex items-start gap-1">
-            <label for="instrumentFlightSim" class="w-30 shrink-0 pt-1.5 font-medium text-slate-700">Inst
+            <label for="instrumentFlightSim" class="w-30 shrink-0 pt-1.5 font-medium ">Inst
                 simulated</label>
             <div class="flex-1 min-w-0">
                 <input pInputText type="text" id="instrumentFlightSim" formControlName="instrumentFlightSim"
                     class="w-full" />
                 <div [hidden]="flightLogForm.controls['instrumentFlightSim'].valid || flightLogForm.controls['instrumentFlightSim'].pristine"
-                    class="text-red-500 text-xs mt-1">Invalid value</div>
+                    class="text-red-500 mt-1">Invalid value</div>
             </div>
         </div>
 
         <!-- line 9 -->
         <div class="col-span-6 flex items-start gap-1">
-            <label for="instrumentSimulated" class="w-30 shrink-0 pt-1.5 font-medium text-slate-700">Inst flight
+            <label for="instrumentSimulated" class="w-30 shrink-0 pt-1.5 font-medium ">Inst flight
                 sim</label>
             <div class="flex-1 min-w-0">
                 <input pInputText type="text" id="instrumentSimulated" formControlName="instrumentSimulated"
                     class="w-full" />
                 <div [hidden]="flightLogForm.controls['instrumentSimulated'].valid || flightLogForm.controls['instrumentSimulated'].pristine"
-                    class="text-red-500 text-xs mt-1">Invalid value</div>
+                    class="text-red-500 mt-1">Invalid value</div>
             </div>
         </div>
         <div class="col-span-6 flex items-start gap-1">
-            <label for="instrumentNoIfrAppr" class="w-30 shrink-0 pt-1.5 font-medium text-slate-700">Inst # IFR
+            <label for="instrumentNoIfrAppr" class="w-30 shrink-0 pt-1.5 font-medium ">Inst # IFR
                 appr</label>
             <div class="flex-1 min-w-0">
                 <input pInputText type="text" id="instrumentNoIfrAppr" formControlName="instrumentNoIfrAppr"
                     class="w-full" />
                 <div [hidden]="flightLogForm.controls['instrumentNoIfrAppr'].valid || flightLogForm.controls['instrumentNoIfrAppr'].pristine"
-                    class="text-red-500 text-xs mt-1">Invalid value</div>
+                    class="text-red-500 mt-1">Invalid value</div>
             </div>
         </div>
 
         <!-- line 10 -->
         <div class="col-span-6 flex items-start gap-1">
-            <label for="xCountryDay" class="w-30 shrink-0 pt-1.5 font-medium text-slate-700">X-cty day</label>
+            <label for="xCountryDay" class="w-30 shrink-0 pt-1.5 font-medium ">X-cty day</label>
             <div class="flex-1 min-w-0">
                 <input pInputText type="text" id="xCountryDay" formControlName="xCountryDay" class="w-full" />
                 <div [hidden]="flightLogForm.controls['xCountryDay'].valid || flightLogForm.controls['xCountryDay'].pristine"
-                    class="text-red-500 text-xs mt-1">Invalid value</div>
+                    class="text-red-500 mt-1">Invalid value</div>
             </div>
         </div>
         <div class="col-span-6 flex items-start gap-1">
-            <label for="xCountryNight" class="w-30 shrink-0 pt-1.5 font-medium text-slate-700">X-cty night</label>
+            <label for="xCountryNight" class="w-30 shrink-0 pt-1.5 font-medium ">X-cty night</label>
             <div class="flex-1 min-w-0">
                 <input pInputText type="text" id="xCountryNight" formControlName="xCountryNight" class="w-full" />
                 <div [hidden]="flightLogForm.controls['xCountryNight'].valid || flightLogForm.controls['xCountryNight'].pristine"
-                    class="text-red-500 text-xs mt-1">Invalid value</div>
+                    class="text-red-500 mt-1">Invalid value</div>
             </div>
         </div>
 
         <!-- line 11 -->
         <div class="col-span-6 flex items-start gap-1">
-            <label for="tosLdgsDay" class="w-30 shrink-0 pt-1.5 font-medium text-slate-700">T/Os & ldgs day</label>
+            <label for="tosLdgsDay" class="w-30 shrink-0 pt-1.5 font-medium ">T/Os & ldgs day</label>
             <div class="flex-1 min-w-0">
                 <input pInputText type="text" id="tosLdgsDay" formControlName="tosLdgsDay" class="w-full" />
                 <div [hidden]="flightLogForm.controls['tosLdgsDay'].valid || flightLogForm.controls['tosLdgsDay'].pristine"
-                    class="text-red-500 text-xs mt-1">Invalid value</div>
+                    class="text-red-500 mt-1">Invalid value</div>
             </div>
         </div>
         <div class="col-span-6 flex items-start gap-1">
-            <label for="tosLdgsNight" class="w-30 shrink-0 pt-1.5 font-medium text-slate-700">T/Os & ldgs night</label>
+            <label for="tosLdgsNight" class="w-30 shrink-0 pt-1.5 font-medium ">T/Os & ldgs night</label>
             <div class="flex-1 min-w-0">
                 <input pInputText type="text" id="tosLdgsNight" formControlName="tosLdgsNight" class="w-full" />
                 <div [hidden]="flightLogForm.controls['tosLdgsNight'].valid || flightLogForm.controls['tosLdgsNight'].pristine"
-                    class="text-red-500 text-xs mt-1">Invalid value</div>
+                    class="text-red-500 mt-1">Invalid value</div>
             </div>
         </div>
 

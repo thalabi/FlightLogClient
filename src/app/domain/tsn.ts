@@ -1,4 +1,4 @@
 export interface tsn {
     value: number;
-    valueStateEnum: string
+    valueStateEnum: 'CURRENT' | 'STALE' | 'MISSING';
 }
