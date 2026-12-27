@@ -12,7 +12,7 @@ import { AircraftComponentService } from '../service/aircraft-component.service'
     selector: 'app-email-upcoming-due-components',
     imports: [FormsModule, ReactiveFormsModule, DatePickerModule, InputGroupModule, InputGroupAddonModule, ButtonModule, InputTextModule],
     // templateUrl: './email-upcoming-due-components.component.html',
-    templateUrl: './new.html',
+    templateUrl: './email-upcoming-due-components.component.html',
     styleUrls: ['./email-upcoming-due-components.component.css'],
     providers: [AircraftComponentService]
 })
