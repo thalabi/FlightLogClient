@@ -7,11 +7,11 @@
 </div>
 
 <form [formGroup]="emailForm" (ngSubmit)="onEmailUpcomingDueComponents()" novalidate
-    class="w-full max-w-2xl space-y-5 px-4">
+    class="grid w-full max-w-2xl grid-cols-1 gap-x-4 gap-y-2 px-4 sm:grid-cols-[7rem_minmax(0,20rem)] sm:gap-y-5">
 
     <!-- Current airtime -->
-    <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
-        <span class="font-medium sm:w-36 sm:shrink-0">Airtime hours</span>
+    <span class="font-medium">Airtime hours</span>
+    <div>
         @if (airtimeState === 'CURRENT') {
         {{ airtime }}
         } @else if (airtimeState === 'STALE') {
@@ -23,54 +23,48 @@
     </div>
 
     <!-- To date -->
-    <div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-4">
-        <label for="toDueDate" class="font-medium sm:w-36 sm:shrink-0 sm:pt-2.5 ">To date</label>
-        <div class="flex w-full flex-col gap-1 sm:max-w-xs">
-            <p-datepicker inputId="toDueDate" formControlName="toDueDate" dateFormat="yy-mm-dd" [showIcon]="true"
-                [showButtonBar]="true" placeholder="YYYY-MM-DD"
+    <label for="toDueDate" class="mt-3 font-medium sm:mt-0 sm:pt-2.5">To date</label>
+    <div>
+        <p-inputgroup class="w-full">
+            <p-inputgroup-addon class="h-10">
+                <i class="pi pi-calendar"></i>
+            </p-inputgroup-addon>
+            <p-datepicker inputId="toDueDate" formControlName="toDueDate" dateFormat="yy-mm-dd" [showButtonBar]="true"
+                placeholder="YYYY-MM-DD" class="flex-1 min-w-0" styleClass="w-full" inputStyleClass="w-full h-10"
                 (onClose)="emailForm.controls.toDueDate.markAsTouched()" />
-            @if (isInvalid('toDueDate')) {
-            <div class="text-red-500 mt-1">Enter a date.</div>
-            }
-        </div>
+        </p-inputgroup> @if (isInvalid('toDueDate')) {
+        <div class="text-red-500 mt-1">Enter a date.</div>
+        }
     </div>
 
     <!-- To hrs due -->
-    <div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-4">
-        <label for="toHrsDue" class="font-medium sm:w-36 sm:shrink-0 sm:pt-2.5 ">To hours due</label>
-        <div class="flex w-full flex-col gap-1 sm:max-w-xs">
-            <input pInputText id="toHrsDue" formControlName="toHrsDue" placeholder="e.g. 125.5" inputmode="decimal"
-                class="w-full h-10 border border-solid focus:border-primary"
-                [class]="isInvalid('toHrsDue') ? 'border-red-500' : 'border-surface-300 hover:border-surface-400'" />
-            @if (isInvalid('toHrsDue')) {
-            <div class="text-red-500 mt-1">Enter a number greater than 0 with at most
-                one decimal place.</div>
-            }
-        </div>
+    <label for="toHrsDue" class="mt-3 font-medium sm:mt-0 sm:pt-2.5">To hours due</label>
+    <div>
+        <input pInputText id="toHrsDue" formControlName="toHrsDue" placeholder="e.g. 125.5" inputmode="decimal"
+            class="w-full h-10 border border-solid focus:border-primary" />
+        @if (isInvalid('toHrsDue')) {
+        <div class="text-red-500 mt-1">Enter a number greater than 0 with at most one decimal place.</div>
+        }
     </div>
 
     <!-- Email -->
-    <div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-4">
-        <label for="emailAddress" class="font-medium sm:w-36 sm:shrink-0 sm:pt-2.5 ">Email address</label>
-        <div class="flex w-full flex-col gap-1 sm:max-w-xs">
-            <p-inputgroup class="w-full">
-                <p-inputgroup-addon class="h-10 border border-solid border-surface-300">
-                    <i class="pi pi-envelope"></i>
-                </p-inputgroup-addon>
-                <input pInputText id="emailAddress" type="email" formControlName="emailAddress"
-                    placeholder="name@company.com" autocomplete="email"
-                    class="w-full h-10 border border-solid focus:border-primary"
-                    [class]="isInvalid('emailAddress') ? 'border-red-500' : 'border-surface-300 hover:border-surface-400'" />
-            </p-inputgroup>
-            @if (isInvalid('emailAddress')) {
-            <div class="text-red-500 mt-1">Enter a valid email address (e.g.
-                name&#64;company.com).</div>
-            }
-
-        </div>
+    <label for="emailAddress" class="mt-3 font-medium sm:mt-0 sm:pt-2.5">Email address</label>
+    <div>
+        <p-inputgroup class="w-full">
+            <p-inputgroup-addon class="h-10">
+                <i class="pi pi-envelope"></i>
+            </p-inputgroup-addon>
+            <input pInputText id="emailAddress" type="email" formControlName="emailAddress"
+                placeholder="name@company.com" autocomplete="email"
+                class="w-full h-10 border border-solid focus:border-primary" />
+        </p-inputgroup>
+        @if (isInvalid('emailAddress')) {
+        <div class="text-red-500 mt-1">Enter a valid email address (e.g. name&#64;company.com).</div>
+        }
     </div>
 
-    <div class="flex gap-2 sm:pl-40">
+    <!-- Buttons -->
+    <div class="mt-3 flex gap-2 sm:col-start-2 sm:mt-0">
         <p-button type="submit" label="Email" icon="pi pi-send" [disabled]="emailForm.invalid" />
         <p-button type="button" label="Reset" severity="secondary" [outlined]="true" (onClick)="onReset()" />
     </div>
