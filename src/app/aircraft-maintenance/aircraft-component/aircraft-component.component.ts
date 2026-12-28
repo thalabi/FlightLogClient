@@ -29,10 +29,11 @@ import { InputSwitchModule } from 'primeng/inputswitch';
 import { DatePickerModule } from 'primeng/datepicker';
 import { InputTextModule } from 'primeng/inputtext';
 import { DividerModule } from 'primeng/divider';
+import { GlobalMessagesComponent } from '../../global-message/global-messages.component';
 
 @Component({
     selector: 'app-aircraft-component',
-    imports: [CommonModule, FormsModule, ReactiveFormsModule, MessagesModule, TableModule, TooltipModule, AutoCompleteModule, DatePickerModule, ButtonModule, DialogModule, InputSwitchModule, OverlayPanelModule, BackendStacktraceDisplayComponent, InputTextModule, DividerModule],
+    imports: [CommonModule, FormsModule, ReactiveFormsModule, MessagesModule, TableModule, TooltipModule, AutoCompleteModule, DatePickerModule, ButtonModule, DialogModule, InputSwitchModule, OverlayPanelModule, BackendStacktraceDisplayComponent, InputTextModule, DividerModule, GlobalMessagesComponent],
     templateUrl: './aircraft-component.component.html',
     styleUrls: ['./aircraft-component.component.css'],
     providers: [AircraftComponentService]
@@ -706,6 +707,17 @@ export class AircraftComponentComponent implements OnInit {
             }
         }
     }
+
+    get submitDisabled(): boolean {
+        if (this.crudMode === this.crudEnum.ADD) {
+            return this.componentForm.invalid;
+        }
+        return this.componentAndHistoryArray?.length === 0
+            || (this.crudMode === this.crudEnum.UPDATE
+                && this.componentHistoryCrudMode !== this.crudEnum.UPDATE
+                && !this.updateMade);
+    }
+
     private afterCrud() {
         // this.fetchPage(this.savedLazyLoadEvent.first || 0, this.savedLazyLoadEvent.rows || 0,
         //     ComponentHelper.buildSearchString(this.savedLazyLoadEvent, ['name', 'description', 'part.name', 'workPerformed', 'datePerformed', 'hoursPerformed', 'dateDue', 'hoursDue']),

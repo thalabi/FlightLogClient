@@ -132,7 +132,7 @@
     [style]="{ width: '64rem' }" styleClass="w-256 max-[1100px]:w-[95vw] [&_.p-dialog-header]:pb-1!">
 
     <form [formGroup]="componentForm" (ngSubmit)="onSubmit()" novalidate class="flex h-full flex-col">
-        <p-messages />
+        <app-global-messages />
         <app-backend-stacktrace-display />
 
         <div class="grid grid-cols-12 items-start gap-x-4 gap-y-3">
@@ -191,8 +191,8 @@
 
             <!-- Name -->
             <label for="name" class="col-span-4 pt-2">Name</label>
-            <div class="col-span-8">
-                <input pInputText id="name" formControlName="name" />
+            <div class="col-span-8 w-full">
+                <input pInputText id="name" formControlName="name" maxlength="64" class="w-full" />
                 @if (componentForm.controls['name'].invalid && componentForm.controls['name'].touched) {
                 <div class="mt-1 text-red-500">Field is required</div>
                 }
@@ -201,7 +201,7 @@
             <!-- Description -->
             <label for="description" class="col-span-4 pt-2">Description</label>
             <div class="col-span-8">
-                <input pInputText id="description" formControlName="description" />
+                <input pInputText id="description" formControlName="description" maxlength="256" class="w-full" />
             </div>
 
             <!-- Part -->
@@ -217,7 +217,7 @@
             <!-- Work performed -->
             <label for="workPerformed" class="col-span-4 pt-2">Work prfrmd</label>
             <div class="col-span-8">
-                <input pInputText id="workPerformed" formControlName="workPerformed" />
+                <input pInputText id="workPerformed" formControlName="workPerformed" maxlength="64" class="w-full" />
                 @if (componentForm.controls['workPerformed'].invalid && componentForm.controls['workPerformed'].touched)
                 {
                 <div class="mt-1 text-red-500">Field is required</div>
@@ -235,7 +235,7 @@
             <!-- Hours performed -->
             <label for="hoursPerformed" class="col-span-4 pt-2">Hrs prfrmd</label>
             <div class="col-span-8">
-                <input pInputText id="hoursPerformed" formControlName="hoursPerformed" />
+                <input pInputText id="hoursPerformed" formControlName="hoursPerformed" class="w-full" />
                 @if (
                 !componentForm.controls['hoursPerformed'].valid &&
                 !componentForm.controls['hoursPerformed'].pristine &&
@@ -256,7 +256,7 @@
             <!-- Hours due -->
             <label for="hoursDue" class="col-span-4 pt-2">Hrs due</label>
             <div class="col-span-8">
-                <input pInputText id="hoursDue" formControlName="hoursDue" />
+                <input pInputText id="hoursDue" formControlName="hoursDue" class="w-full" />
                 @if (
                 !componentForm.controls['hoursDue'].valid &&
                 !componentForm.controls['hoursDue'].pristine &&
@@ -295,10 +295,8 @@
             </div>
             }
             <div class="flex gap-2">
-
                 <button pButton type="submit" label="Submit" icon="pi pi-check" class="w-full"
-                    [disabled]="(crudMode === crudEnum.ADD && componentForm.invalid) ||
-                                (crudMode !== crudEnum.ADD && componentAndHistoryArray && componentAndHistoryArray.length === 0) ||(componentHistoryCrudMode !== crudEnum.UPDATE && !this.updateMade)"></button>
+                    [disabled]="submitDisabled"></button>
                 <button pButton type="reset" label="Cancel" (click)="onCancelAndCloseDialog()"
                     class="w-full p-button-secondary"></button>
             </div>
