@@ -708,6 +708,18 @@ export class AircraftComponentComponent implements OnInit {
         }
     }
 
+    // dialog footer helpers
+    readonly historyModes = [CrudEnum.ADD, CrudEnum.UPDATE, CrudEnum.DELETE] as const;
+
+    readonly historyActions = {
+        [CrudEnum.ADD]: { label: 'Add', icon: 'pi pi-plus' },
+        [CrudEnum.UPDATE]: { label: 'Modify', icon: 'pi pi-pencil' },
+        [CrudEnum.DELETE]: { label: 'Delete', icon: 'pi pi-minus' },
+    };
+
+    get hasHistory(): boolean {
+        return this.componentAndHistoryArray.length > 0;
+    }
     get submitDisabled(): boolean {
         if (this.crudMode === this.crudEnum.ADD) {
             return this.componentForm.invalid;
@@ -717,6 +729,7 @@ export class AircraftComponentComponent implements OnInit {
                 && this.componentHistoryCrudMode !== this.crudEnum.UPDATE
                 && !this.updateMade);
     }
+    //
 
     private afterCrud() {
         // this.fetchPage(this.savedLazyLoadEvent.first || 0, this.savedLazyLoadEvent.rows || 0,

@@ -276,50 +276,37 @@
         </div>
 
         <!-- Footer buttons -->
-        <div class="mt-4 flex flex-col gap-2">
-            @if (!componentHistoryCrudMode) {
-            @if (crudMode === crudEnum.UPDATE) {
-            <div class="flex gap-2">
-                <button pButton type="button" label="Add" icon="pi pi-plus"
-                    (click)="setComponentHistoryCrudMode(crudEnum.ADD)"></button>
-                <button pButton type="button" label="Modify" icon="pi pi-pencil"
-                    (click)="setComponentHistoryCrudMode(crudEnum.UPDATE)"
-                    [disabled]="componentAndHistoryArray.length === 0"></button>
-                <button pButton type="button" label="Delete" icon="pi pi-minus"
-                    (click)="setComponentHistoryCrudMode(crudEnum.DELETE)"
-                    [disabled]="componentAndHistoryArray.length === 0"></button>
 
-            </div>
-            <div>
-                <p-divider />
-            </div>
-            }
+        <div class="mt-4 flex flex-col gap-2">
+            @if (componentHistoryCrudMode) {
+            <!-- Adding, modifying or deleting a history record -->
+            @let action = historyActions[componentHistoryCrudMode];
             <div class="flex gap-2">
-                <button pButton type="submit" label="Submit" icon="pi pi-check" class="w-full"
-                    [disabled]="submitDisabled"></button>
-                <button pButton type="reset" label="Cancel" (click)="onCancelAndCloseDialog()"
-                    class="w-full p-button-secondary"></button>
+                <p-button type="submit" [label]="action.label" [icon]="action.icon" [fluid]="true" class="flex-1"
+                    [disabled]="componentHistoryCrudMode !== crudEnum.DELETE && componentForm.invalid" />
+                <p-button type="reset" label="Cancel" severity="secondary" [fluid]="true" class="flex-1"
+                    (onClick)="onCancelComponentUpdateCrud()" />
             </div>
             } @else {
+            <!-- History actions, only when modifying a component -->
+            @if (crudMode === crudEnum.UPDATE) {
             <div class="flex gap-2">
-                @switch (componentHistoryCrudMode) {
-                @case (crudEnum.ADD) {
-                <button pButton type="submit" label="Add" icon="pi pi-plus" [disabled]="componentForm.invalid"></button>
+                @for (mode of historyModes; track mode) {
+                <p-button type="button" [label]="historyActions[mode].label" [icon]="historyActions[mode].icon"
+                    [disabled]="mode !== crudEnum.ADD && !hasHistory" (onClick)="setComponentHistoryCrudMode(mode)" />
                 }
-                @case (crudEnum.UPDATE) {
-                <button pButton type="submit" label="Modify" icon="pi pi-pencil"
-                    [disabled]="componentForm.invalid"></button>
-                }
-                @case (crudEnum.DELETE) {
-                <button pButton type="submit" label="Delete" icon="pi pi-minus"></button>
-                }
-                }
-
-                <button pButton type="reset" label="Cancel" (click)="onCancelComponentUpdateCrud()"
-                    class="w-full p-button-secondary"></button>
             </div>
+            <p-divider />
             }
 
+            <!-- Main form buttons -->
+            <div class="flex gap-2">
+                <p-button type="submit" label="Submit" icon="pi pi-check" [fluid]="true" class="flex-1"
+                    [disabled]="submitDisabled" />
+                <p-button type="reset" label="Cancel" severity="secondary" [fluid]="true" class="flex-1"
+                    (onClick)="onCancelAndCloseDialog()" />
+            </div>
+            }
         </div>
     </form>
 </p-dialog>
