@@ -98,7 +98,7 @@ export class EmailUpcomingDueComponentsComponent implements OnInit {
         console.log('email address', emailAddress);
 
 
-        this.aircraftComponentService.emailUpcomingDueComponents(toDueDate!, Number(toHrsDue), emailAddress!).subscribe(
+        this.aircraftComponentService.emailUpcomingDueComponents(toDueDate!, Number(toHrsDue), emailAddress!, this.airtime!).subscribe(
             (response) => {
                 console.log('response', response);
                 if (response) {
